@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { D } from '../../lib/content';
+import { BASE_URL } from '../../lib/base';
+import { STATUS } from '../../lib/assistants';
+---
+<Layout title="Tool names" description="Docusign MCP tool names used in this playbook, what each one is for, and the gotcha to watch for. Names not on Docusign's tool list are marked verify.">
+<div class="w page">
+<Crumbs items={[{ label: 'FAQ', href: `${BASE_URL}faq/` }, { label: 'Tool names' }]} />
+<h1>Tool names</h1>
+<p class="lead">Tools the prompts and skills call. <span class="tag v">Documented</span> means the tool name is on Docusign's <a href="https://developers.docusign.com/platform/mcp-server/mcp-tools">MCP tools page</a>. It does not confirm the gotcha beside it. <span class="tag tsk">verify</span> means the name is not on that page.</p>
+<div class="tw stack"><table class="compact-table"><thead><tr><th>Tool</th><th>Use it for</th><th>Gotcha</th><th>Status</th></tr></thead>
+<tbody>{D.TOOLS.map((r: any) => <tr><td data-label="Tool"><code>{r[0]}</code></td><td data-label="Use it for">{r[1]}</td><td data-label="Gotcha">{r[2]}</td><td data-label="Status"><span class={STATUS[r[3] ?? 'verify'].cls}>{r[3] === 'documented' ? 'Documented' : 'verify'}</span></td></tr>)}</tbody></table></div>
+<p class="kvlist" style="margin-top:16px">Also see <a href={`${BASE_URL}reference/troubleshooting/`}>troubleshooting</a>, or <a href={`${BASE_URL}faq/`}>back to the FAQ</a>.</p>
+</div>
+</Layout>

@@ -1,0 +1,150 @@
+[
+ {
+  "tags": [
+   "Production"
+  ],
+  "title": "MCP connectors",
+  "desc": "Official connectors for live accounts, and what they support.",
+  "links": [
+   {
+    "t": "Connectors",
+    "h": "https://developers.docusign.com/platform/mcp-server/connectors"
+   },
+   {
+    "t": "Limitations and workarounds",
+    "h": "https://developers.docusign.com/platform/mcp-server/limitations-workarounds"
+   }
+  ]
+ },
+ {
+  "tags": [
+   "Developer / demo"
+  ],
+  "title": "Custom connectors",
+  "desc": "Connect a developer account with your Integration Key.",
+  "links": [
+   {
+    "t": "Custom connectors",
+    "h": "https://developers.docusign.com/platform/mcp-server/custom-connectors"
+   },
+   {
+    "t": "Authentication and scopes",
+    "h": "https://developers.docusign.com/platform/mcp-server/authentication-scopes"
+   }
+  ]
+ },
+ {
+  "tags": [],
+  "title": "Tool reference",
+  "desc": "Every MCP tool, what it does and what it needs.",
+  "links": [
+   {
+    "t": "MCP tools",
+    "h": "https://developers.docusign.com/platform/mcp-server/mcp-tools"
+   }
+  ]
+ },
+ {
+  "tags": [],
+  "title": "Platform set-up guides",
+  "desc": "Step-by-step set-up for each AI platform.",
+  "links": [
+   {
+    "t": "Claude",
+    "h": "https://developers.docusign.com/platform/mcp-server/anthropic-claude"
+   },
+   {
+    "t": "ChatGPT",
+    "h": "https://developers.docusign.com/platform/mcp-server/openai-chatgpt"
+   },
+   {
+    "t": "Copilot Studio",
+    "h": "https://developers.docusign.com/platform/mcp-server/microsoft-copilot"
+   },
+   {
+    "t": "GitHub Copilot",
+    "h": "https://developers.docusign.com/platform/mcp-server/github-copilot"
+   }
+  ]
+ },
+ {
+  "tags": [
+   "1P · Agent Studio",
+   "3P · Via MCP"
+  ],
+  "title": "Build agentic agreement workflows",
+  "desc": "Momentum '26 release notes: Agent Studio, MCP Server, Agreement Manager API and the Docusign CLI.",
+  "links": [
+   {
+    "t": "Read the post",
+    "h": "https://www.docusign.com/blog/developers/momentum-26-agentic-agreement-workflows"
+   }
+  ]
+ },
+ {
+  "tags": [
+   "1P · Iris",
+   "1P · Agent Studio"
+  ],
+  "title": "Developer guide to Iris agentic capabilities",
+  "desc": "How agents use agreement data, and how they join Workflow Builder workflows.",
+  "links": [
+   {
+    "t": "Read the guide",
+    "h": "https://www.docusign.com/blog/developers/developers-guide-docusign-iris-agentic-capabilities"
+   }
+  ]
+ },
+ {
+  "tags": [
+   "3P · Via MCP"
+  ],
+  "title": "Build agreement agents in Copilot Studio",
+  "desc": "Building agents for agreements inside Microsoft Copilot Studio.",
+  "links": [
+   {
+    "t": "Read the post",
+    "h": "https://www.docusign.com/blog/build-docusign-agreement-agents-microsoft-copilot-studio"
+   }
+  ]
+ },
+ {
+  "tags": [
+   "3P · Via MCP"
+  ],
+  "title": "MCP Server general availability",
+  "desc": "Why the MCP Server underpins the Claude, ChatGPT, Gemini and Copilot connectors.",
+  "links": [
+   {
+    "t": "Read the post",
+    "h": "https://www.docusign.com/blog/developers/docusign-mcp-server-general-availability"
+   }
+  ]
+ },
+ {
+  "tags": [
+   "3P · Via MCP"
+  ],
+  "title": "MCP Server for legal AI platforms",
+  "desc": "The partner pattern: a legal AI platform calls Docusign MCP tools for agreement context and workflows.",
+  "links": [
+   {
+    "t": "Read the post",
+    "h": "https://www.docusign.com/blog/developers/docusign-mcp-server-legal-ai-integration"
+   }
+  ]
+ },
+ {
+  "tags": [
+   "3P · Via MCP"
+  ],
+  "title": "Developer guide: Claude connector",
+  "desc": "Connector set-up and first prompts in Claude.",
+  "links": [
+   {
+    "t": "Read the guide",
+    "h": "https://www.docusign.com/blog/developers/claude-docusign-mcp-connector-guide"
+   }
+  ]
+ }
+]

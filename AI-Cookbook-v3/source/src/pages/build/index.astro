@@ -1,0 +1,373 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { D, allPrompts, GATE } from '../../lib/content';
+import { ASSISTANTS } from '../../lib/assistants';
+import { BASE_URL } from '../../lib/base';
+
+const optA = [
+  'Confirm your IAM subscription covers Workflow Builder workflows (verify: the plan is not stated in the MCP docs).',
+  'Upload agreements to Agreement Manager and wait for extraction.',
+  'Build or import a workflow, set the Agreement Desk routing email, then Save, Review and Publish.',
+  'Set the start method to From an API call so an assistant can start it.',
+  'Test the trigger inputs before any real send.',
+];
+const optB = [
+  'Your admin enables MCP access for the account.',
+  'Add the official connector (production), or a custom connector with your Integration Key for demo.',
+  'Install the core docusign-agreements skill.',
+  'Add team skills, and paste the platform set-up where the tool needs instructions.',
+  'Run the connector test on the Connect page and confirm the tool call appears in the activity view.',
+  'Publish to your team\'s channel once the write approvals behave as expected.',
+];
+
+/* Data for the skill builder. Prompts only: the file is assembled from what the user picks. */
+const data = {
+  personas: D.PERS.map((p: any) => ({ name: p.name, team: p.play, goal: p.goal })),
+  prompts: allPrompts(),
+  teams: [...new Set([...D.SKILLS.map((s: any) => s.team), 'Partners and ISVs'])],
+  gate: GATE,
+  assistants: ASSISTANTS.map((a) => ({ id: a.id, label: a.label, verdict: a.skillVerdict, where: a.where, file: a.file, install: a.install })),
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<Layout title="Build agents" description="Two ways to build an agent, plus a Skill builder that turns prompts into a SKILL.md for your assistant. Every build keeps a human approval step.">
+<div class="w page">
+<Crumbs items={[{ label: 'Build' }]} />
+<h1>Build agents</h1>
+<p class="lead">Choose where the agent should live. Both use the same agreement data, and both keep a human approval step.</p>
+
+<div class="opts">
+<div class="opt">
+<span class="tag">Option A</span>
+<h3>Build agents in Docusign</h3>
+<p class="lead2">Best for admins and operations teams who want repeatable workflows that run inside Docusign on approved templates.</p>
+<div class="tiles">{optA.map((t, i) => <div class="tile"><span class="num sm">{i + 1}</span><p>{t}</p></div>)}</div>
+<div class="assets"><b>Ready assets:</b> renewal workflow import and document template from the sample agreement pack. Approval happens in the workflow's review steps.</div>
+</div>
+<div class="opt hl">
+<span class="tag v">Option B</span>
+<h3>Build agents in your AI tool, with Docusign MCP</h3>
+<p class="lead2">Best for teams already in Claude, ChatGPT, Microsoft Copilot Studio or Gemini who want one agent that reads Docusign and works with calendar, mail or CRM too.</p>
+<div class="tiles">{optB.map((t, i) => <div class="tile"><span class="num sm">{i + 1}</span><p>{t}</p></div>)}</div>
+<div class="assets"><b>Ready assets:</b> core skill, team skills, platform set-up and the prompts by role.</div>
+</div>
+</div>
+<div class="tw compare stack"><table>
+<thead><tr><th></th><th>Build in Docusign</th><th>Build in your AI tool with MCP</th></tr></thead>
+<tbody>
+<tr><td data-label="Compare"><b>Who builds</b></td><td data-label="Build in Docusign">Docusign admins and operations</td><td data-label="Build in your AI tool">Makers, AEs and ops leads in their own AI tool</td></tr>
+<tr><td data-label="Compare"><b>Where it runs</b></td><td data-label="Build in Docusign">Inside Docusign, on published workflows</td><td data-label="Build in your AI tool">In your AI tool, reading Docusign data</td></tr>
+<tr><td data-label="Compare"><b>Approval model</b></td><td data-label="Build in Docusign">Workflow review and routing steps</td><td data-label="Build in your AI tool">Instructions and approval gates you write</td></tr>
+<tr><td data-label="Compare"><b>Needs</b></td><td data-label="Build in Docusign">IAM subscription for Workflow Builder workflows (verify)</td><td data-label="Build in your AI tool">Connector access and that tool's plan</td></tr>
+<tr><td data-label="Compare"><b>Good first build</b></td><td data-label="Build in Docusign">Renewal workflow</td><td data-label="Build in your AI tool">Renewal brief and signature chaser</td></tr>
+</tbody></table></div>
+
+<section id="skill-builder" style="margin-top:36px">
+<h2>Skill builder</h2>
+<p class="lead">Turn prompts from this playbook into a SKILL.md for your assistant. Everything runs in your browser. The file is assembled only from the prompts you choose, with no AI calls.</p>
+<p class="kvlist" data-agent-only>Interactive tool, six steps: pick a persona, choose and order prompts, describe what you need, name the skill, review SKILL.md, and see the install steps for your assistant.</p>
+
+<div class="sb" id="sb" data-agent-skip>
+  <div class="sb-step" id="sb-1">
+    <h3><span class="num sm">1</span> Pick a persona</h3>
+    <p class="hint">Persona cards narrow the prompt list. Select the same card again to see every persona.</p>
+    <div class="sb-pick" id="sb-personas">
+      {D.PERS.map((p: any) => <button type="button" data-persona={p.name} aria-pressed="false">{p.name}<small>{p.play}</small></button>)}
+    </div>
+  </div>
+
+  <div class="sb-step" id="sb-2">
+    <h3><span class="num sm">2</span> Add prompts to the skill</h3>
+    <p class="hint">Drag a prompt into the skill, or press Add. Reorder with the up and down buttons, or drag. Drag a card back to the list, or press Remove.</p>
+    <div class="sb-cols">
+      <div>
+        <h4 style="margin-top:0">Prompts · <span id="sb-pname">All personas</span></h4>
+        <input class="sb-search" id="sb-filter" type="search" placeholder="Filter these prompts" aria-label="Filter prompts" />
+        <div class="sb-pool" id="sb-pool"></div>
+      </div>
+      <div>
+        <h4 style="margin-top:0">Your skill · <span id="sb-count">0 prompts</span></h4>
+        <div class="sb-zone" id="sb-zone" aria-label="Skill prompts. Drop prompts here."></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-step" id="sb-3">
+    <h3><span class="num sm">3</span> Describe what you need</h3>
+    <p class="hint">Type a few words, such as "renewal notice" or "unsigned offer letters". Matching prompts appear below.</p>
+    <div class="sb-field"><label for="sb-need">What should this skill do?</label><input id="sb-need" type="text" maxlength="160" placeholder="e.g. chase unsigned envelopes" /></div>
+    <div class="sb-pool" id="sb-sugg" aria-live="polite"></div>
+  </div>
+
+  <div class="sb-step" id="sb-4">
+    <h3><span class="num sm">4</span> Name it</h3>
+    <div class="sb-field"><label for="sb-name">Skill name</label><input id="sb-name" type="text" maxlength="64" placeholder="my-renewal-skill" autocomplete="off" /></div>
+    <div class="sb-field"><label for="sb-team">Team</label><select id="sb-team"><option value="">Choose a team</option>{data.teams.map((t: string) => <option value={t}>{t}</option>)}</select></div>
+    <label class="sb-check"><input type="checkbox" id="sb-write" /> This skill includes a write step (draft, send, remind or trigger)</label>
+    <p class="sb-msg" id="sb-write-note"></p>
+  </div>
+
+  <div class="sb-step" id="sb-5">
+    <h3><span class="num sm">5</span> Review SKILL.md</h3>
+    <pre class="sb-preview" id="sb-out" aria-live="polite"></pre>
+    <p class="sb-msg" id="sb-warn"></p>
+    <div class="sb-row">
+      <button type="button" class="btn" id="sb-copy">Copy SKILL.md</button>
+      <button type="button" class="btn-alt" id="sb-dl">Download SKILL.md</button>
+      <button type="button" class="btn-alt" id="sb-reset">Start over</button>
+    </div>
+    <p class="sb-msg" id="sb-msg" role="status"></p>
+  </div>
+
+  <div class="sb-step" id="sb-6">
+    <h3><span class="num sm">6</span> Install in <span data-asst-name>your assistant</span></h3>
+    <div class="sb-install" id="sb-install"></div>
+  </div>
+  <p class="sr" id="sb-live" aria-live="polite"></p>
+</div>
+<script is:inline type="application/json" id="sb-data" set:html={json}></script>
+</section>
+
+<section style="margin-top:36px">
+<h2>Blueprints</h2>
+<div class="cards">
+{D.BP.map((b: any) => <div class="card"><span class="tag">{b[1]}</span><h3>{b[0]}</h3><p>{b[2]}</p></div>)}
+</div>
+</section>
+
+<p><a class="btn ghost" href={`${BASE_URL}build/platforms/`}>Assistant set-up and prerequisites →</a></p>
+</div>
+
+<script>
+  type P = { id: string; persona: string; team: string; label: string; tag: string; text: string; tools: string; write: boolean };
+  type Line = { t: string; status?: string; src?: string };
+  const data = JSON.parse(document.getElementById('sb-data')!.textContent!);
+  const prompts: P[] = data.prompts;
+  const byId: Record<string, P> = Object.fromEntries(prompts.map((p) => [p.id, p]));
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const state = { persona: '', items: [] as string[], need: '', name: '', team: '', write: false, filter: '' };
+
+  const pool = $('sb-pool'), zone = $('sb-zone'), sugg = $('sb-sugg'), out = $('sb-out'), live = $('sb-live');
+  const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64);
+  const say = (m: string) => { live.textContent = m; };
+  const el = (tag: string, cls?: string, text?: string) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const hasWrite = () => state.items.some((id) => byId[id].write);
+
+  /* Build one small card. Used by the prompt list, suggestions and the skill zone. */
+  function card(p: P, mode: 'pool' | 'zone', idx = 0) {
+    const c = el('div', 'sb-card');
+    c.dataset.id = p.id;
+    c.draggable = true;
+    const info = el('div');
+    info.append(el('b', '', p.label), el('small', '', `${state.persona ? '' : p.persona + ' · '}${p.write ? 'Writes (with approval)' : 'Read only'}`));
+    const acts = el('div', 'acts');
+    if (mode === 'pool') {
+      const b = el('button', '', state.items.includes(p.id) ? 'Added' : 'Add') as HTMLButtonElement;
+      b.type = 'button'; b.dataset.add = p.id; b.disabled = state.items.includes(p.id);
+      b.setAttribute('aria-label', `Add ${p.label}`);
+      acts.append(b);
+    } else {
+      const mk = (act: string, label: string, aria: string, disabled: boolean) => {
+        const b = el('button', '', label) as HTMLButtonElement;
+        b.type = 'button'; b.dataset.act = act; b.dataset.id = p.id; b.disabled = disabled; b.setAttribute('aria-label', `${aria}: ${p.label}`);
+        return b;
+      };
+      acts.append(mk('up', 'Up', 'Move up', idx === 0), mk('down', 'Down', 'Move down', idx === state.items.length - 1), mk('rm', 'Remove', 'Remove', false));
+    }
+    c.append(info, acts);
+    c.addEventListener('dragstart', (e) => {
+      e.dataTransfer!.setData('text/plain', `${mode}:${p.id}`);
+      e.dataTransfer!.effectAllowed = 'copyMove';
+      c.classList.add('drag');
+    });
+    c.addEventListener('dragend', () => c.classList.remove('drag'));
+    return c;
+  }
+
+  const poolList = () => prompts.filter((p) => (!state.persona || p.persona === state.persona) &&
+    (!state.filter || `${p.label} ${p.tag} ${p.text}`.toLowerCase().includes(state.filter.toLowerCase())));
+
+  function renderPool() {
+    pool.replaceChildren();
+    const list = poolList();
+    if (!list.length) pool.append(el('p', 'sb-empty', 'No prompts match.'));
+    list.forEach((p) => pool.append(card(p, 'pool')));
+    $('sb-pname').textContent = state.persona || 'All personas';
+  }
+
+  function renderZone() {
+    zone.replaceChildren();
+    if (!state.items.length) zone.append(el('p', 'sb-empty', 'Drop prompts here, or press Add on a prompt.'));
+    state.items.forEach((id, i) => zone.append(card(byId[id], 'zone', i)));
+    $('sb-count').textContent = `${state.items.length} prompt${state.items.length === 1 ? '' : 's'}`;
+  }
+
+  const STOP = new Set(['the', 'and', 'for', 'with', 'that', 'this', 'what', 'who', 'are', 'from', 'into', 'about', 'need', 'want', 'have', 'all', 'any', 'my', 'our', 'me', 'to', 'of', 'in', 'on', 'a', 'an', 'is', 'it']);
+  function renderSugg() {
+    sugg.replaceChildren();
+    const words = state.need.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
+    if (!words.length) { sugg.append(el('p', 'sb-empty', 'Describe what you need to see matching prompts.')); return; }
+    const scored = prompts.map((p) => {
+      const hay = `${p.label} ${p.tag} ${p.text} ${p.tools}`.toLowerCase();
+      return { p, s: words.reduce((n, w) => n + (hay.includes(w) ? (p.label.toLowerCase().includes(w) ? 3 : 1) : 0), 0) };
+    }).filter((x) => x.s > 0 && !state.items.includes(x.p.id)).sort((a, b) => b.s - a.s).slice(0, 6);
+    if (!scored.length) { sugg.append(el('p', 'sb-empty', 'No prompts match those words. Try a different keyword.')); return; }
+    scored.forEach((x) => sugg.append(card(x.p, 'pool')));
+  }
+
+  function skillMd(): { md: string; warn: string } {
+    const items = state.items.map((id) => byId[id]);
+    const slug = slugify(state.name) || 'my-docusign-skill';
+    const writes = state.write || hasWrite();
+    let desc = state.need.trim()
+      ? `Use when the user asks: ${state.need.trim()}`
+      : items.length ? `Use when the user asks about ${items.slice(0, 3).map((i) => i.label.toLowerCase()).join(', ')} with the Docusign connector.` : 'Use with the Docusign connector.';
+    const notes: string[] = [];
+    if (desc.length > 200) { desc = desc.slice(0, 197) + '...'; notes.push('The description was shortened to 200 characters, the limit in Claude\'s skill guide.'); }
+    const L = ['---', `name: ${slug}`, `description: ${desc}`, '---', `# ${slug}`, '',
+      `Team: ${state.team || 'not set'}. Built from ${items.length} prompt${items.length === 1 ? '' : 's'} in the Agreement AI Playbook. Follows the docusign-agreements rules: read first, save drafts as created, approve before any write.`, '', '## Steps'];
+    if (!items.length) L.push('Add prompts in step 2. Each prompt becomes one step.');
+    items.forEach((p, i) => L.push('', `### ${i + 1}. ${p.label}`, `Tools: ${p.tools}`, `Prompt: ${p.text}`));
+    if (writes) L.push('', '## Approval', data.gate);
+    if (!items.length) notes.push('No prompts yet. Add at least one in step 2.');
+    return { md: L.join('\n'), warn: notes.join(' ') };
+  }
+
+  function renderOut() {
+    const { md, warn } = skillMd();
+    out.textContent = md;
+    $('sb-warn').textContent = warn;
+    const box = $<HTMLInputElement>('sb-write');
+    const forced = hasWrite();
+    box.checked = state.write || forced;
+    box.disabled = forced;
+    $('sb-write-note').textContent = forced ? 'A chosen prompt can write, so the approval line is added and locked on.' : state.write ? 'The approval line is added to the file.' : '';
+    renderInstall();
+  }
+
+  function renderInstall() {
+    const box = $('sb-install');
+    box.replaceChildren();
+    const id = document.documentElement.dataset.assistant || '';
+    const a = (data.assistants as any[]).find((x) => x.id === id);
+    if (!a) { box.append(el('p', 'sb-empty', 'Choose your assistant in the bar at the top of the page to see its install steps.')); return; }
+    const slug = slugify(state.name) || 'my-docusign-skill';
+    const steps: Line[] = [
+      { t: `Download SKILL.md here. Create a folder named ${slug} and save the file inside it as SKILL.md.` },
+      ...(a.install as Line[]).map((l) => ({ ...l, t: l.t.replaceAll('docusign-agreements', slug) })),
+    ];
+    box.append(el('p', '', `${a.verdict} Where it goes: ${a.where.t.replaceAll('docusign-agreements', slug)}`));
+    const tiles = el('div', 'tiles');
+    steps.forEach((l, i) => {
+      const t = el('div', 'tile');
+      t.append(el('span', 'num sm', String(i + 1)), el('p', '', l.t));
+      if (l.status) {
+        const m = el('div', 'tmeta');
+        const tag = l.status === 'documented' ? ['tag v', 'Documented'] : l.status === 'reported' ? ['tag r', 'reported'] : ['tag tsk', 'verify'];
+        m.append(el('span', tag[0], tag[1]));
+        if (l.src) { const link = el('a', '', 'Source') as HTMLAnchorElement; link.href = l.src; link.target = '_blank'; link.rel = 'noopener'; m.append(link); }
+        t.append(m);
+      }
+      tiles.append(t);
+    });
+    box.append(tiles);
+  }
+
+  function changed(msg?: string) {
+    renderPool(); renderZone(); renderSugg(); renderOut();
+    if (msg) say(msg);
+  }
+
+  /* Step 1: persona cards */
+  document.querySelectorAll<HTMLButtonElement>('#sb-personas button').forEach((b) => b.addEventListener('click', () => {
+    state.persona = state.persona === b.dataset.persona ? '' : b.dataset.persona!;
+    document.querySelectorAll<HTMLButtonElement>('#sb-personas button').forEach((x) => {
+      const on = x.dataset.persona === state.persona;
+      x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on));
+    });
+    changed(state.persona ? `Showing ${state.persona} prompts` : 'Showing all prompts');
+  }));
+
+  /* Add buttons (list and suggestions) */
+  const onAdd = (e: Event) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-add]');
+    if (!b || b.disabled) return;
+    const id = b.dataset.add!;
+    if (!state.items.includes(id)) state.items.push(id);
+    changed(`Added ${byId[id].label}`);
+  };
+  pool.addEventListener('click', onAdd);
+  sugg.addEventListener('click', onAdd);
+
+  /* Up, down, remove */
+  zone.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-act]');
+    if (!b || b.disabled) return;
+    const id = b.dataset.id!, i = state.items.indexOf(id);
+    if (b.dataset.act === 'up' && i > 0) { [state.items[i - 1], state.items[i]] = [state.items[i], state.items[i - 1]]; changed(`Moved ${byId[id].label} up`); }
+    if (b.dataset.act === 'down' && i < state.items.length - 1) { [state.items[i + 1], state.items[i]] = [state.items[i], state.items[i + 1]]; changed(`Moved ${byId[id].label} down`); }
+    if (b.dataset.act === 'rm') { state.items.splice(i, 1); changed(`Removed ${byId[id].label}`); }
+  });
+
+  /* Drag and drop: into the skill, within it, and back to the list to remove */
+  zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('over'); e.dataTransfer!.dropEffect = 'move'; });
+  zone.addEventListener('dragleave', (e) => { if (!zone.contains(e.relatedTarget as Node)) zone.classList.remove('over'); });
+  zone.addEventListener('drop', (e) => {
+    e.preventDefault(); zone.classList.remove('over');
+    const [, id] = (e.dataTransfer!.getData('text/plain') || '').split(':');
+    if (!id || !byId[id]) return;
+    const target = (e.target as HTMLElement).closest<HTMLElement>('.sb-card');
+    let idx = state.items.length;
+    if (target?.dataset.id) {
+      idx = state.items.indexOf(target.dataset.id);
+      const r = target.getBoundingClientRect();
+      if (e.clientY > r.top + r.height / 2) idx++;
+    }
+    const cur = state.items.indexOf(id);
+    if (cur >= 0) { state.items.splice(cur, 1); if (cur < idx) idx--; }
+    state.items.splice(idx, 0, id);
+    changed(`${cur >= 0 ? 'Moved' : 'Added'} ${byId[id].label}`);
+  });
+  pool.addEventListener('dragover', (e) => e.preventDefault());
+  pool.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const [from, id] = (e.dataTransfer!.getData('text/plain') || '').split(':');
+    if (from === 'zone' && state.items.includes(id)) { state.items.splice(state.items.indexOf(id), 1); changed(`Removed ${byId[id].label}`); }
+  });
+
+  /* Steps 2 to 4: inputs */
+  $<HTMLInputElement>('sb-filter').addEventListener('input', (e) => { state.filter = (e.target as HTMLInputElement).value; renderPool(); });
+  $<HTMLInputElement>('sb-need').addEventListener('input', (e) => { state.need = (e.target as HTMLInputElement).value; renderSugg(); renderOut(); });
+  $<HTMLInputElement>('sb-name').addEventListener('input', (e) => { state.name = (e.target as HTMLInputElement).value; renderOut(); });
+  $<HTMLSelectElement>('sb-team').addEventListener('change', (e) => { state.team = (e.target as HTMLSelectElement).value; renderOut(); });
+  $<HTMLInputElement>('sb-write').addEventListener('change', (e) => { state.write = (e.target as HTMLInputElement).checked; renderOut(); });
+
+  /* Step 5: copy, download, reset */
+  const msg = $('sb-msg');
+  $('sb-copy').addEventListener('click', async () => {
+    const text = skillMd().md;
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    msg.textContent = 'Copied SKILL.md to the clipboard.';
+  });
+  $('sb-dl').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([skillMd().md], { type: 'text/markdown' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'SKILL.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    msg.textContent = `Downloaded SKILL.md. Save it in a folder named ${slugify(state.name) || 'my-docusign-skill'}.`;
+  });
+  $('sb-reset').addEventListener('click', () => {
+    Object.assign(state, { persona: '', items: [], need: '', name: '', team: '', write: false, filter: '' });
+    $<HTMLInputElement>('sb-need').value = ''; $<HTMLInputElement>('sb-name').value = ''; $<HTMLSelectElement>('sb-team').value = ''; $<HTMLInputElement>('sb-filter').value = '';
+    document.querySelectorAll<HTMLButtonElement>('#sb-personas button').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+    msg.textContent = '';
+    changed('Started over');
+  });
+
+  window.addEventListener('assistantchange', () => renderInstall());
+  changed();
+</script>
+</Layout>

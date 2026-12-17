@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { D, skillHref, readsOf, writesOf } from '../../lib/content';
+import { BASE_URL } from '../../lib/base';
+import { ASSISTANTS } from '../../lib/assistants';
+
+const teams = [...new Set(D.SKILLS.map((s: any) => s.team))];
+const platMap = Object.fromEntries(ASSISTANTS.map((a) => [a.id, a.plat]));
+const core = D.SKILLS.length;
+---
+<Layout title="Skills" description="Install the docusign-agreements core skill once, then add team skills. Each skill is a SKILL.md file with its rules and steps.">
+<div class="w page">
+<Crumbs items={[{ label: 'Skills' }]} />
+<h1>Skills</h1>
+<p class="lead">A skill is a SKILL.md file: what it does, what it reads and writes, what it needs, and the steps it follows. Install the core skill first. Team skills build on it.</p>
+
+<section>
+<h2>1 · Install the core skill</h2>
+<div class="core">
+<div class="h"><div><h3><a href={skillHref('docusign-agreements')}>docusign-agreements</a></h3><span class="tag">Core · all teams</span></div><a class="btn-sm" href={skillHref('docusign-agreements')}>Open and copy →</a></div>
+<div class="m"><b style="color:var(--tx)">What it does:</b> sets the read-first, approve-before-write rules, the tool order and the output format. <b style="color:var(--tx)">Why it is needed:</b> without it, assistants guess dates, mix up envelope and agreement data, and can send without asking.</div>
+</div>
+</section>
+
+<section>
+<h2>2 · Team skills ({core})</h2>
+<details class="more"><summary>How skills and automations work</summary><div class="inner"><div class="note-box"><p><b>Skill or automation?</b> A <b>skill</b> runs when you ask for it in chat. An <b>automation</b> runs on a schedule with nobody asking. Claude scheduled tasks are documented; other assistants are <i>verify</i>. Every write still waits for your approval.</p></div></div></details>
+
+<div class="filter-bar" style="margin-top:14px">
+  <label>Team <select id="sk-team" aria-label="Filter skills by team"><option value="">All teams</option>{teams.map((t) => <option value={t}>{t}</option>)}</select></label>
+  <label>Type <select id="sk-type" aria-label="Filter skills by type"><option value="">All types</option><option value="Skill">Skill</option><option value="Automation">Automation</option></select></label>
+  <label>Writes <select id="sk-write" aria-label="Filter skills by writes"><option value="">Any</option><option value="yes">Writes (with approval)</option><option value="no">Reads only</option></select></label>
+  <span class="count" id="sk-count" aria-live="polite">{D.SKILLS.length} skills</span>
+</div>
+
+<div class="skgrid" id="sk-grid">
+{D.SKILLS.map((s: any) => (
+<article class="skc" data-team={s.team} data-type={s.type} data-write={s.write ? 'yes' : 'no'} data-plats={s.plats.join('|')}>
+  <h3>{s.n}</h3>
+  <div class="who"><span class="tag">{s.team}</span><span class={s.type === 'Automation' ? 'tag tsk' : 'tag'}>{s.type}</span>{s.write ? <span class="tag p">Writes (with approval)</span> : <span class="tag v">Reads only</span>}</div>
+  <p class="sk-what" style="margin:0;font-size:14px;color:var(--tx)">{s.what}</p>
+  <dl>
+    <dt>Reads</dt><dd>{readsOf(s).join(', ') || 'Nothing'}</dd>
+    <dt>Writes</dt><dd>{writesOf(s).join(', ') || 'Nothing'}</dd>
+  </dl>
+  <div class="plats">{s.plats.map((p: string) => <span class="tag plat">{p === 'Copilot Studio' ? 'Microsoft Copilot Studio' : p}</span>)}</div>
+  <div class="foot">
+    <span class="tag no" data-skill-status>Choose an assistant to check</span>
+    <a class="btn-sm" href={skillHref(s.n)}>View details →</a>
+  </div>
+</article>
+))}
+</div>
+<p class="kvlist" style="margin-top:12px">Platform lists come from each skill's current set-up. GitHub Copilot and Other clients have no listed skills yet, so verify each one. <a href={`${BASE_URL}build/#skill-builder`}>Make your own in the Skill builder.</a></p>
+</section>
+</div>
+
+<script define:vars={{ platMap }}>
+  /* Filters for the skill cards, and a per-assistant listing status on each card. */
+  const team = document.getElementById('sk-team');
+  const type = document.getElementById('sk-type');
+  const write = document.getElementById('sk-write');
+  const count = document.getElementById('sk-count');
+  const cards = [...document.querySelectorAll('#sk-grid .skc')];
+  const apply = () => {
+    let n = 0;
+    cards.forEach((c) => {
+      const ok = (!team.value || c.dataset.team === team.value) && (!type.value || c.dataset.type === type.value) && (!write.value || c.dataset.write === write.value);
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    count.textContent = `${n} skill${n === 1 ? '' : 's'}`;
+  };
+  [team, type, write].forEach((el) => el.addEventListener('change', apply));
+  const status = (id) => {
+    const plat = platMap[id];
+    cards.forEach((c) => {
+      const el = c.querySelector('[data-skill-status]');
+      const listed = !!plat && c.dataset.plats.split('|').includes(plat);
+      el.className = listed ? 'tag v' : 'tag no';
+      el.textContent = id ? (listed ? 'Listed for your assistant' : 'Not listed for your assistant') : 'Choose an assistant to check';
+    });
+  };
+  window.addEventListener('assistantchange', (e) => status(e.detail.id));
+  const saved = document.documentElement.dataset.assistant || '';
+  status(saved);
+</script>
+</Layout>
