@@ -1,0 +1,59 @@
+# Agreement AI Playbook
+
+> Connect Docusign to Claude, ChatGPT, Microsoft Copilot Studio, Gemini or GitHub Copilot, then copy a prompt for your role or install a skill. Read-only by default; writes wait for human approval.
+
+Each page has a Markdown version at the same path ending in index.md. Prompts are in code blocks. Replace the [brackets] before use.
+
+## Start
+- [Agreement AI Playbook](/PSA/AI-Cookbook-v3/index.md): Connect Docusign to your AI tool, then copy a prompt or install a skill for your role. Set-up steps for Claude, ChatGPT, Microsoft Copilot Studio, Gemini and GitHub Copilot.
+
+## Connect
+- [Connect Docusign](/PSA/AI-Cookbook-v3/connect/index.md): Turn on Docusign MCP access, add the connector to your AI tool, and test it with a read-only prompt.
+
+## Prompts by role
+- [Prompts by role](/PSA/AI-Cookbook-v3/prompts/index.md): Ready-to-copy prompts for each role. A prompt is a question you type into your AI tool. Read-only prompts answer straight away.
+- [Account executive prompts](/PSA/AI-Cookbook-v3/prompts/account-executive/index.md): Know where a customer's agreement stands before the next call, and get order forms out without rework. 12 ready-to-copy prompts and the skills for this role.
+- [All prompts](/PSA/AI-Cookbook-v3/prompts/all/index.md): Every ready-to-copy prompt in one list, with a persona filter. Copy any prompt, or open it on its persona page.
+- [CX and FINS operations prompts](/PSA/AI-Cookbook-v3/prompts/cx-and-fins-operations/index.md): Move account updates and account openings through without missing fields or stalled steps. 9 ready-to-copy prompts and the skills for this role.
+- [Finance and revenue ops prompts](/PSA/AI-Cookbook-v3/prompts/finance-and-revenue-ops/index.md): Confirm revenue documents are executed before close and flag unusual payment terms. 10 ready-to-copy prompts and the skills for this role.
+- [HR operations prompts](/PSA/AI-Cookbook-v3/prompts/hr-operations/index.md): Get new-hire paperwork and policy sign-offs moving without chasing people one by one. 13 ready-to-copy prompts and the skills for this role.
+- [IT and admin prompts](/PSA/AI-Cookbook-v3/prompts/it-and-admin/index.md): Roll out MCP access safely, and spot failed or timed-out envelopes early. 6 ready-to-copy prompts and the skills for this role.
+- [Legal operations prompts](/PSA/AI-Cookbook-v3/prompts/legal-operations/index.md): Find the terms, deadlines and non-standard clauses that matter, quickly and with the source cited. 12 ready-to-copy prompts and the skills for this role.
+- [Partner and ISV builder prompts](/PSA/AI-Cookbook-v3/prompts/partner-and-isv-builder/index.md): Ship an agent to your own customers, with each customer's admin in control. 6 ready-to-copy prompts and the skills for this role.
+- [Procurement manager prompts](/PSA/AI-Cookbook-v3/prompts/procurement-manager/index.md): Know which vendor NDAs and contracts exist, when they renew, and how the terms compare. 12 ready-to-copy prompts and the skills for this role.
+- [Sales leader and RevOps prompts](/PSA/AI-Cookbook-v3/prompts/sales-leader-and-revops/index.md): See which deals are signed, stalled or waiting on the customer, without building a report by hand. 8 ready-to-copy prompts and the skills for this role.
+
+## Skills
+- [Skills](/PSA/AI-Cookbook-v3/skills/index.md): Install the docusign-agreements core skill once, then add team skills. Each skill is a SKILL.md file with its rules and steps.
+- [account-update-tracker](/PSA/AI-Cookbook-v3/skills/account-update-tracker/index.md): Tracks account-update envelopes waiting on customer or staff signers, by step.
+- [contract-intake](/PSA/AI-Cookbook-v3/skills/contract-intake/index.md): Turns a contract request into the right CLM workflow with the required inputs.
+- [deal-desk-assistant](/PSA/AI-Cookbook-v3/skills/deal-desk-assistant/index.md): Builds an order form from the approved template as a draft and checks required fields.
+- [docusign-agreements (core skill)](/PSA/AI-Cookbook-v3/skills/docusign-agreements/index.md): The core skill: read-first, approve-before-write rules, tool order and output format. Install it before any team skill.
+- [envelope-health](/PSA/AI-Cookbook-v3/skills/envelope-health/index.md): Daily view of voided, declined and timed-out envelopes with likely causes.
+- [expiry-digest](/PSA/AI-Cookbook-v3/skills/expiry-digest/index.md): Monthly digest of agreements expiring in the next 120 days, grouped by month, with the top three to review.
+- [mcp-access-audit](/PSA/AI-Cookbook-v3/skills/mcp-access-audit/index.md): Reviews connector set-up before rollout: account, brands, users and approval gates.
+- [nudge-sender](/PSA/AI-Cookbook-v3/skills/nudge-sender/index.md): Sends approved reminders to pending remote signers on an existing envelope.
+- [offer-letter-sender](/PSA/AI-Cookbook-v3/skills/offer-letter-sender/index.md): Drafts an offer letter from the role template for review before anything is sent.
+- [onboarding-orchestrator](/PSA/AI-Cookbook-v3/skills/onboarding-orchestrator/index.md): Finds the onboarding Workflow Builder workflow, confirms inputs and triggers it after approval. Then tracks packet status.
+- [policy-ack-tracker](/PSA/AI-Cookbook-v3/skills/policy-ack-tracker/index.md): Finds policy acknowledgements still unsigned and groups them for a reminder list.
+- [provision-sweep](/PSA/AI-Cookbook-v3/skills/provision-sweep/index.md): Finds agreements by governing law, term or custom provision and flags partial results.
+- [quarter-close-audit](/PSA/AI-Cookbook-v3/skills/quarter-close-audit/index.md): Checks that revenue documents are executed before quarter end and reports the gaps.
+- [renewal-brief](/PSA/AI-Cookbook-v3/skills/renewal-brief/index.md): One-page account brief: terms, expiry, auto-renewal and governing law.
+- [renewal-radar](/PSA/AI-Cookbook-v3/skills/renewal-radar/index.md): Lists auto-renewals due in 90 days with open notice windows. Runs weekly as a scheduled task.
+- [signature-chaser](/PSA/AI-Cookbook-v3/skills/signature-chaser/index.md): Lists envelopes waiting 3+ days and drafts a nudge for each signer.
+- [term-comparator](/PSA/AI-Cookbook-v3/skills/term-comparator/index.md): Compares payment, termination, liability and governing law across vendors in one table.
+- [terms-outliers](/PSA/AI-Cookbook-v3/skills/terms-outliers/index.md): Flags agreements with payment terms longer than 45 days.
+- [vendor-nda-gate](/PSA/AI-Cookbook-v3/skills/vendor-nda-gate/index.md): Checks for an existing NDA before drafting a new one.
+
+## Build agents
+- [Build agents](/PSA/AI-Cookbook-v3/build/index.md): Two ways to build an agent, plus a Skill builder that turns prompts into a SKILL.md for your assistant. Every build keeps a human approval step.
+- [Assistant set-up](/PSA/AI-Cookbook-v3/build/platforms/index.md): For each assistant: where a skill goes, the file format, the plan, scheduled tasks and what else is needed. Plus who builds what, and the prerequisites for customers and partners.
+
+## Use cases
+- [Use cases](/PSA/AI-Cookbook-v3/use-cases/index.md): Eight problems the playbook solves, with the prompt or skill that runs each one. Write-capable use cases say so and wait for your approval.
+
+## Reference
+- [FAQ](/PSA/AI-Cookbook-v3/faq/index.md): Plans for each assistant, whether ChatGPT and Copilot take skills, how to install the core skill, partial results, drafts and approvals, and step-by-step Copilot Studio set-up.
+- [Tool names](/PSA/AI-Cookbook-v3/reference/tools/index.md): Docusign MCP tool names used in this playbook, what each one is for, and the gotcha to watch for. Names not on Docusign's tool list are marked verify.
+- [Troubleshooting](/PSA/AI-Cookbook-v3/reference/troubleshooting/index.md): Common symptoms, likely causes and fixes when connecting Docusign to an AI tool.
+

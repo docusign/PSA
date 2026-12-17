@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Lines from '../components/Lines.astro';
+import { BASE_URL } from '../lib/base';
+import { ASSISTANTS, byId, STATUS } from '../lib/assistants';
+
+const copilot = byId('copilot')!;
+const claude = byId('claude')!;
+const chatgpt = byId('chatgpt')!;
+---
+<Layout title="FAQ" description="Plans for each assistant, whether ChatGPT and Copilot take skills, how to install the core skill, partial results, drafts and approvals, and step-by-step Copilot Studio set-up.">
+<div class="w page">
+<Crumbs items={[{ label: 'FAQ' }]} />
+<h1>FAQ</h1>
+<p class="lead">Answers you can check. Each set-up answer links to its source, and anything we could not confirm is marked <b>verify</b>.</p>
+
+<p class="fsec">Plans and skills</p>
+<div class="faqs">
+<details open><summary>Which plan do I need for each assistant?</summary><div class="ans">
+<Lines lines={ASSISTANTS.map((a) => ({ t: `${a.label}: ${a.plan[0].t}`, status: a.plan[0].status, src: a.plan[0].src }))} />
+<p>Plans for the Docusign connector itself are often not stated in Docusign's docs. Check your assistant's plan page before you rely on it.</p>
+</div></details>
+
+<details><summary>Do ChatGPT and Microsoft Copilot Studio take skills?</summary><div class="ans">
+<p><b>ChatGPT:</b> a skill upload is not confirmed in the sources we could open. Paste the docusign-agreements body into Project instructions. <span class="tag tsk">verify</span></p>
+<p><b>Microsoft Copilot Studio:</b> a skill upload is not confirmed. Paste the body into the agent's Instructions. <span class="tag tsk">verify</span></p>
+<p>Claude has a documented skill upload, and GitHub Copilot reads skill folders. <a href={`${BASE_URL}skills/`}>See the skills</a>.</p>
+</div></details>
+
+<details><summary>How do I install the core docusign-agreements skill?</summary><div class="ans">
+<p>Pick your assistant in the bar at the top, then follow its steps. Short version:</p>
+<Lines lines={[
+  { t: `Claude: ${claude.install[2].t}`, status: 'documented', src: claude.install[2].src },
+  { t: `ChatGPT: ${chatgpt.where.t}`, status: 'documented', src: chatgpt.where.src },
+  { t: `Microsoft Copilot Studio: ${copilot.where.t}`, status: 'documented', src: copilot.where.src },
+  { t: 'GitHub Copilot: put the folder under .github/skills, with SKILL.md inside. The filename is verify.', status: 'documented', src: byId('github')!.where.src },
+]} />
+<p><a href={`${BASE_URL}skills/docusign-agreements/`}>Open docusign-agreements and copy SKILL.md →</a></p>
+</div></details>
+</div>
+
+<p class="fsec">Prompts, drafts and approvals</p>
+<div class="faqs">
+<details><summary>What do I do when a prompt returns partial data?</summary><div class="ans">
+<p>Docusign's docs say a single Agreement Manager request cannot retrieve the whole set of agreements, so a result can cover only part of it. Envelope search is not fuzzy or semantic, so results can also be incomplete.</p>
+<Lines numbered lines={[
+  { t: 'Read the answer for a "partial" or "missing" note. The skill rules tell the assistant to say so.', status: 'documented', src: 'https://developers.docusign.com/platform/mcp-server/limitations-workarounds' },
+  { t: 'Narrow the question: add a customer, a date range, a status or an agreement type, then ask again.', status: 'documented', src: 'https://developers.docusign.com/platform/mcp-server/limitations-workarounds' },
+  { t: 'Check high-stakes figures against Docusign before you act.' },
+]} />
+</div></details>
+
+<details><summary>How are drafts created, and why does nothing send?</summary><div class="ans">
+<p>The core skill saves a draft with <code>createEnvelope</code> and status <code>created</code>. It never uses a send path for a draft. Before any send, reminder, trigger or change, the skill shows what will happen and waits for your yes. The approval line is the same in every prompt and skill: <i>"Confirm with me before you send, remind, trigger or change anything."</i></p>
+<Lines numbered lines={[
+  { t: 'Docusign lists createEnvelope as "Builds a new envelope". Docusign does not say on that page that status created saves a draft.', status: 'verify', src: 'https://developers.docusign.com/platform/mcp-server/mcp-tools' },
+  { t: 'Check your first draft in Docusign before you trust the flow.' },
+]} />
+</div></details>
+
+<details><summary>Does it invent numbers or dates?</summary><div class="ans">
+<p>No. Every prompt and skill says to label missing values rather than guess. Check high-stakes figures against Docusign before you act.</p>
+</div></details>
+
+<details><summary>What can it see?</summary><div class="ans">
+<p>Only what your Docusign user can see. The connector acts as you. Admins can turn MCP access on or off for the account, but cannot restrict read and write tools by user group. <a href="https://developers.docusign.com/platform/mcp-server/limitations-workarounds">Docusign limitations</a>.</p>
+</div></details>
+
+<details><summary>Is this legal advice?</summary><div class="ans">
+<p>No. The prompts summarize agreements and flag differences. Legal decisions stay with your legal team.</p>
+</div></details>
+
+<details><summary>Does it work in other languages?</summary><div class="ans">
+<p>The MCP server is released in English, and its apps interface is English only. Docusign says quality in other languages depends on the assistant, and customers should check other languages themselves. <a href="https://developers.docusign.com/platform/mcp-server/limitations-workarounds">Docusign limitations</a>.</p>
+</div></details>
+
+<details><summary>Where does my data live?</summary><div class="ans">
+<p>Regional hosting in the US, EU, Australia, Canada and Japan is <span class="tag p">reported</span>. We could not find it in Docusign's MCP docs, so <span class="tag tsk">verify</span> it before you promise a region. Once data reaches your AI tool, that tool's data terms apply.</p>
+</div></details>
+</div>
+
+<p class="fsec">Microsoft Copilot Studio, step by step</p>
+<div class="faqs">
+<details open><summary>How do I connect Docusign to Microsoft Copilot Studio?</summary><div class="ans">
+<p>Use the Docusign demo steps for a test agent, or the production connector for a live account. The menu names come from the sources in each step.</p>
+<Lines numbered lines={copilot.connect} />
+</div></details>
+
+<details><summary>Which file do I paste into Copilot Studio?</summary><div class="ans">
+<p>Open the docusign-agreements skill, select <b>Copy SKILL.md</b>, then remove the front matter: the lines between the two <code>---</code> markers at the top. Paste the rest into the agent's Instructions.</p>
+<Lines numbered lines={copilot.install} />
+</div></details>
+</div>
+
+<p class="fsec">Reference</p>
+<p class="kvlist"><a href={`${BASE_URL}reference/tools/`}>Tool names</a> · <a href={`${BASE_URL}reference/troubleshooting/`}>Troubleshooting</a></p>
+</div>
+</Layout>

@@ -1,0 +1,522 @@
+{
+ "_note": "One record per assistant. status: documented = checked against the linked page; reported = stated by Docusign or a vendor but not confirmed; verify = not found in the sources we could open.",
+ "list": [
+  {
+   "id": "claude",
+   "label": "Claude",
+   "plat": "Claude",
+   "skillSupport": "native",
+   "skillVerdict": "Skills are supported. Upload the zipped docusign-agreements folder.",
+   "plan": [
+    {
+     "t": "Skills: Free, Pro, Max, Ultra, Team and Enterprise. Code execution must be on.",
+     "status": "documented",
+     "src": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+    },
+    {
+     "t": "Docusign connector: plan not stated in Docusign's docs.",
+     "status": "verify"
+    }
+   ],
+   "connect": [
+    {
+     "t": "Demo or build: Avatar > Settings > Connectors > Add. Name it, enter https://mcp-d.docusign.com/mcp as the server URL, choose Continue, then Continue anyway.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/anthropic-claude"
+    },
+    {
+     "t": "Under OAuth client, choose Use your own OAuth client. Enter your Integration Key as the OAuth client ID and the client secret. Select Add, then Connect, then Allow Access.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/anthropic-claude"
+    },
+    {
+     "t": "In Docusign Apps and Keys, add the redirect URIs https://claude.ai/api/mcp/auth_callback and https://claude.com/api/mcp/auth_callback.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/custom-connectors"
+    },
+    {
+     "t": "Production: the official connector. The support article did not load, so its menu clicks are unconfirmed.",
+     "status": "verify",
+     "src": "https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=con54692874-8229-4739-916f-fdb70778038a.html&_LANG=enus"
+    }
+   ],
+   "install": [
+    {
+     "t": "Settings > Capabilities: turn on Code execution and file creation (shown as Create and edit files in the newer layout).",
+     "status": "documented",
+     "src": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+    },
+    {
+     "t": "Zip the docusign-agreements folder so the folder itself is at the root of the ZIP.",
+     "status": "documented",
+     "src": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills"
+    },
+    {
+     "t": "Upload: Plugins > Add > Upload plugin. If you see Customize in the sidebar, use Customize > Skills > + > + Create skill > Upload a skill.",
+     "status": "documented",
+     "src": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+    },
+    {
+     "t": "Turn the skill on under Customize > Skills.",
+     "status": "documented",
+     "src": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+    }
+   ],
+   "file": {
+    "t": "A ZIP of a folder that holds skill.md with YAML front matter: name (64 characters max) and description (200 characters max). The article writes skill.md in lowercase, so confirm the filename case on upload.",
+    "status": "documented",
+    "src": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills"
+   },
+   "scheduled": {
+    "t": "Yes. Scheduled tasks run on all paid plans: Scheduled in the left sidebar > New task > Create with Claude, or Set up manually. Tasks run remotely unless you choose a folder.",
+    "status": "documented",
+    "src": "https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork"
+   },
+   "admin": {
+    "t": "Team and Enterprise owners: Organization settings > Plugins & skills > Policy tab. Check Code execution and file creation and Skills.",
+    "status": "documented",
+    "src": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+   },
+   "needs": [
+    "Official connector for production, or a demo connector with your Integration Key",
+    "Docusign admin turns on MCP access (menu path: verify)"
+   ],
+   "alt": null,
+   "where": {
+    "t": "Plugins > Add > Upload plugin. In the older layout: Customize > Skills > + > + Create skill > Upload a skill. Then switch it on in Customize > Skills.",
+    "status": "documented",
+    "src": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+   }
+  },
+  {
+   "id": "chatgpt",
+   "label": "ChatGPT",
+   "plat": "ChatGPT",
+   "skillSupport": "instructions",
+   "skillVerdict": "Skill upload is not confirmed. Paste the skill into Project instructions.",
+   "plan": [
+    {
+     "t": "Projects are listed for Free, Go, Plus, Pro, Business, Enterprise and Edu. Check your plan shows Projects.",
+     "status": "documented",
+     "src": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt"
+    },
+    {
+     "t": "Docusign connector plan: not stated. Developer mode must be on.",
+     "status": "verify",
+     "src": "https://developers.docusign.com/platform/mcp-server/openai-chatgpt"
+    }
+   ],
+   "connect": [
+    {
+     "t": "Turn on Developer mode in ChatGPT.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/openai-chatgpt"
+    },
+    {
+     "t": "Avatar (bottom left) > Settings > Plugins > Browse plugins > + (New Plugin). Name it, set Connection to https://mcp-d.docusign.com/mcp, and set Authentication to OAuth.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/openai-chatgpt"
+    },
+    {
+     "t": "Copy the callback URL from ChatGPT's Advanced OAuth Settings into the redirect URIs in Docusign Apps and Keys. Enter the Integration Key as the OAuth Client ID and the secret as the OAuth Client Secret.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/openai-chatgpt"
+    },
+    {
+     "t": "Select I understand and want to continue, then Create. Sign in and select Allow Access.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/openai-chatgpt"
+    },
+    {
+     "t": "Enable the Docusign app: this step is not in Docusign's ChatGPT page. The official connector article did not load.",
+     "status": "verify",
+     "src": "https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=on203761d9-ec8f-4767-b84c-08fa72a1a49d.html&_LANG=enus"
+    }
+   ],
+   "install": [
+    {
+     "t": "Create or open a project. Select the more options menu (...) in the upper right, then Project settings.",
+     "status": "documented",
+     "src": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt"
+    },
+    {
+     "t": "In the Instructions field, paste the body of docusign-agreements, without the front matter (the lines between the --- markers).",
+     "status": "documented",
+     "src": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt"
+    },
+    {
+     "t": "Uploading a SKILL.md file: verify. We could not confirm ChatGPT accepts skills.",
+     "status": "verify"
+    }
+   ],
+   "file": {
+    "t": "No skill file format is confirmed for ChatGPT. Use the pasted instruction text.",
+    "status": "verify"
+   },
+   "scheduled": {
+    "t": "Scheduled tasks: not confirmed.",
+    "status": "verify"
+   },
+   "admin": {
+    "t": "Not stated in Docusign's ChatGPT page.",
+    "status": "verify"
+   },
+   "needs": [
+    "Connector URL https://mcp-d.docusign.com/mcp (demo) or the official connector (production)",
+    "Integration Key for demo or custom connectors"
+   ],
+   "alt": "Project instructions. Paste the body of docusign-agreements into the project. Project instructions apply only inside that project.",
+   "where": {
+    "t": "Project instructions: open the project, then ... > Project settings > Instructions. A skill upload menu is not confirmed.",
+    "status": "documented",
+    "src": "https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt"
+   }
+  },
+  {
+   "id": "copilot",
+   "label": "Microsoft Copilot (Copilot Studio)",
+   "plat": "Copilot Studio",
+   "skillSupport": "instructions",
+   "skillVerdict": "Skill upload is not confirmed. Paste the skill into the agent's Instructions.",
+   "plan": [
+    {
+     "t": "A Microsoft Copilot Studio plan is required. The tier is not stated.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/microsoft-copilot"
+    },
+    {
+     "t": "Plan tier and licences beyond that: verify.",
+     "status": "verify"
+    }
+   ],
+   "connect": [
+    {
+     "t": "Demo: sign in to Copilot Studio, then Agents > New agent. Open the agent's three-dot menu > Settings > AI & behaviour > Orchestration, turn on Allow other agents to connect, then Done.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/microsoft-copilot"
+    },
+    {
+     "t": "On the agent's Tools page, select + and filter by Model Context Protocol. Pick Docusign MCP Server, select Not Connected > Create new connection, then Allow Access, then Add.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/microsoft-copilot"
+    },
+    {
+     "t": "Or, in Copilot Studio's own wizard: Tools > Add a tool > New tool > Model Context Protocol. Enter the server name, description and Server URL, then choose the authentication type.",
+     "status": "documented",
+     "src": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent"
+    },
+    {
+     "t": "Save, then Publish.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/microsoft-copilot"
+    }
+   ],
+   "install": [
+    {
+     "t": "Agent Overview page > Instructions > Edit. Paste the body of docusign-agreements, without the front matter.",
+     "status": "documented",
+     "src": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-instructions"
+    },
+    {
+     "t": "Settings > Generative AI > Orchestration: set Use generative AI orchestration for your agent's responses? to Yes. Docusign's page uses the label AI & behaviour > Orchestration, so confirm the label in your tenant.",
+     "status": "reported",
+     "src": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions"
+    },
+    {
+     "t": "Test in the Preview or test pane with the activity map open. The tools/call label is not confirmed in the docs.",
+     "status": "verify",
+     "src": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions"
+    },
+    {
+     "t": "Add the agent to Microsoft Teams or Microsoft 365 Copilot: verify.",
+     "status": "verify"
+    }
+   ],
+   "file": {
+    "t": "No skill file is confirmed. Paste the text into Instructions.",
+    "status": "verify"
+   },
+   "scheduled": {
+    "t": "Scheduled triggers: not found in Copilot Studio's trigger list. Verify.",
+    "status": "verify",
+    "src": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers"
+   },
+   "admin": {
+    "t": "Tenant admin approval may be needed for Teams or Microsoft 365 channels: verify.",
+    "status": "verify"
+   },
+   "needs": [
+    "Connector URL https://mcp-d.docusign.com/mcp (demo) or the official connector (production)",
+    "Integration Key for demo connectors",
+    "Microsoft Copilot Studio plan"
+   ],
+   "alt": "Instructions. Paste the body of docusign-agreements into the agent's Instructions. Upload is not confirmed.",
+   "where": {
+    "t": "Agent Overview page > Instructions > Edit. A skill upload menu is not confirmed.",
+    "status": "documented",
+    "src": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-instructions"
+   }
+  },
+  {
+   "id": "gemini",
+   "label": "Gemini",
+   "plat": "Gemini",
+   "skillSupport": "instructions",
+   "skillVerdict": "Skill upload is not confirmed for Gemini Enterprise. Paste the instructions into the agent.",
+   "plan": [
+    {
+     "t": "Gemini Enterprise plan or edition: not stated in the sources we could open.",
+     "status": "verify"
+    }
+   ],
+   "connect": [
+    {
+     "t": "Official connector for production. The Docusign support article for Gemini Enterprise did not load, so its steps are unconfirmed.",
+     "status": "verify",
+     "src": "https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=con7d418007-d283-41eb-8ea6-6d28e80c161d.html&_LANG=enus"
+    },
+    {
+     "t": "Custom connector: not available for Gemini Enterprise, per Docusign's connector table.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/connectors"
+    }
+   ],
+   "install": [
+    {
+     "t": "Add the Docusign connector to the agent. Menu path: verify.",
+     "status": "verify"
+    },
+    {
+     "t": "Paste the body of docusign-agreements into the agent instructions. Where the instructions field sits: verify.",
+     "status": "verify"
+    }
+   ],
+   "file": {
+    "t": "No skill file format is confirmed for Gemini Enterprise.",
+    "status": "verify"
+   },
+   "scheduled": {
+    "t": "Scheduled tasks: not stated.",
+    "status": "verify"
+   },
+   "admin": {
+    "t": "Docusign admin turns on MCP access. Menu path: verify.",
+    "status": "verify"
+   },
+   "needs": [
+    "Official connector (production)",
+    "Docusign admin turns on MCP access"
+   ],
+   "alt": "Agent instructions. Paste the body of docusign-agreements into the agent. Confirm where the instructions field sits.",
+   "where": {
+    "t": "Agent instructions in Gemini Enterprise. Where the field sits: verify.",
+    "status": "verify",
+    "src": "https://docs.cloud.google.com/gemini/enterprise/docs/agents-overview"
+   }
+  },
+  {
+   "id": "github",
+   "label": "GitHub Copilot",
+   "plat": null,
+   "skillSupport": "native",
+   "skillVerdict": "Agent skills are supported in VS Code agent mode, Visual Studio, JetBrains, the Copilot CLI and the Copilot app.",
+   "plan": [
+    {
+     "t": "Copilot plan: not stated in the sources we could open.",
+     "status": "verify",
+     "src": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+    },
+    {
+     "t": "Official Docusign connector: not available. Use a custom connector.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/connectors"
+    }
+   ],
+   "connect": [
+    {
+     "t": "In VS Code, open the Command Palette and run MCP: Add Server.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/github-copilot"
+    },
+    {
+     "t": "Choose the HTTP protocol. Enter the server URL https://mcp-d.docusign.com/mcp and press Enter.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/github-copilot"
+    },
+    {
+     "t": "Choose Global or Workspace as the configuration target. The config file path is not stated.",
+     "status": "verify",
+     "src": "https://developers.docusign.com/platform/mcp-server/github-copilot"
+    }
+   ],
+   "install": [
+    {
+     "t": "Create a folder named docusign-agreements under .github/skills in your project. Project skills are read from .github/skills, .claude/skills or .agents/skills.",
+     "status": "documented",
+     "src": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+    },
+    {
+     "t": "Put SKILL.md in that folder. The filename is not named on GitHub's page, so confirm it.",
+     "status": "verify",
+     "src": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+    },
+    {
+     "t": "Personal skills go in ~/.copilot/skills. Use the Workspace or User choice in the Agent Customizations editor.",
+     "status": "documented",
+     "src": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+    }
+   ],
+   "file": {
+    "t": "A folder with SKILL.md. The name must match the folder name. Length and format rules are not stated.",
+    "status": "documented",
+    "src": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+   },
+   "scheduled": {
+    "t": "Scheduled tasks: not stated.",
+    "status": "verify"
+   },
+   "admin": {
+    "t": "Organization policy can restrict marketplace features, per GitHub's skills page.",
+    "status": "documented",
+    "src": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+   },
+   "needs": [
+    "Custom connector with your Integration Key (demo or approved production key)",
+    "A Copilot plan: verify"
+   ],
+   "alt": null,
+   "where": {
+    "t": ".github/skills/docusign-agreements/ in your project, or ~/.copilot/skills for every project.",
+    "status": "documented",
+    "src": "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+   }
+  },
+  {
+   "id": "other",
+   "label": "Other",
+   "plat": null,
+   "skillSupport": "instructions",
+   "skillVerdict": "Other MCP clients: use the client's own connector settings, and paste the instructions if it has no skill upload.",
+   "plan": [
+    {
+     "t": "Plan requirements depend on the client. Docusign does not state them for generic clients.",
+     "status": "verify",
+     "src": "https://developers.docusign.com/platform/mcp-server/custom-connectors"
+    }
+   ],
+   "connect": [
+    {
+     "t": "Resource URL: https://mcp-d.docusign.com/mcp. Authorization server base URL: https://mcp-d.docusign.com.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/custom-connectors"
+    },
+    {
+     "t": "Authentication URL: https://account-d.docusign.com/oauth/auth. Token URL: https://account-d.docusign.com/oauth/token. Client ID: your Integration Key.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/custom-connectors"
+    },
+    {
+     "t": "Production: OAuth with the scopes you need, an Integration Key approved for production, and a review of how your tool stores and processes Docusign data.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/connectors"
+    }
+   ],
+   "install": [
+    {
+     "t": "No skill upload is assumed. Paste the body of docusign-agreements into the client's custom instructions or saved prompt. The exact menu is client-specific: verify.",
+     "status": "verify"
+    }
+   ],
+   "file": {
+    "t": "No file format assumed. Use the pasted text.",
+    "status": "verify"
+   },
+   "scheduled": {
+    "t": "Not stated.",
+    "status": "verify"
+   },
+   "admin": {
+    "t": "Access tokens: the default lifetime is 8 hours for ACG and 1 hour for JWT. Refresh logic is needed for unattended jobs.",
+    "status": "documented",
+    "src": "https://developers.docusign.com/platform/mcp-server/custom-connectors"
+   },
+   "needs": [
+    "Integration Key (demo) or an approved production key",
+    "OAuth redirect URI, if your client asks for one"
+   ],
+   "alt": null,
+   "where": {
+    "t": "The client's custom instructions or saved prompt. The menu is client-specific: verify.",
+    "status": "verify"
+   }
+  }
+ ],
+ "extra": [
+  {
+   "id": "perplexity",
+   "label": "Perplexity",
+   "plan": [
+    {
+     "t": "Perplexity Pro or Perplexity Max account, per Docusign's page.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/perplexity"
+    }
+   ],
+   "steps": [
+    {
+     "t": "Docusign: Apps and Keys > Add App and Integration Key. Copy the Integration Key, select Add Secret Key, and add redirect URIs https://www.perplexity.ai/rest/connections/oauth_callback and https://enterprise.perplexity.ai/rest/connections/oauth_callback.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/perplexity"
+    },
+    {
+     "t": "Perplexity: Avatar > All Settings > Computer > Connectors > Custom connector > + Add MCP connector. Enter the MCP Server URL https://mcp-d.docusign.com/mcp, open Advanced, set Authentication to OAuth, and enter the Integration Key as Client ID and the secret as Client Secret.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/perplexity"
+    },
+    {
+     "t": "Set Transport to Streamable HTTP and Network access to Public, then Add. Add the connector from the Connectors search, and sign in to Docusign when asked.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/perplexity"
+    },
+    {
+     "t": "Saved instruction: Perplexity has no confirmed saved-prompt menu. Paste the compact instruction into a new chat, then confirm where to save it.",
+     "status": "verify"
+    }
+   ],
+   "skill": "No skill folder. Saved prompts or instructions are not stated by Docusign."
+  },
+  {
+   "id": "slackbot",
+   "label": "Slackbot",
+   "plan": [
+    {
+     "t": "Docusign developer account (demo). Plan tiers are not stated. Production: see the Docusign support article.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/slackbot"
+    }
+   ],
+   "steps": [
+    {
+     "t": "Docusign demo: Apps and Keys > Add App and Integration Key. Copy the Integration Key and secret, then add the redirect URI https://oauth2.slack.com/external/auth/callback.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/slackbot"
+    },
+    {
+     "t": "Slack API (api.slack.com/apps): Create New App > Blank app. Under OAuth & Permissions, add the Bot Token Scope mcp:connect. Under MCP Servers > Get Started, enter https://mcp-d.docusign.com/mcp and Manual OAuth values, then Save.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/slackbot"
+    },
+    {
+     "t": "Slack workspace: Agents & apps > Slackbot > Apps > Manage apps, then add the Docusign connector and Allow Access.",
+     "status": "documented",
+     "src": "https://developers.docusign.com/platform/mcp-server/slackbot"
+    },
+    {
+     "t": "Saved instruction or channel instruction: not stated by Docusign. Verify before use.",
+     "status": "verify"
+    }
+   ],
+   "skill": "No skill folder. Skills and channel instructions are not stated by Docusign. Whether a Slack admin must approve the app is not stated."
+  }
+ ]
+}

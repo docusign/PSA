@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import AsstBlocks from '../../components/AsstBlocks.astro';
+import { D } from '../../lib/content';
+import { ASSISTANTS, STATUS } from '../../lib/assistants';
+import { BASE_URL } from '../../lib/base';
+---
+<Layout title="Assistant set-up" description="For each assistant: where a skill goes, the file format, the plan, scheduled tasks and what else is needed. Plus who builds what, and the prerequisites for customers and partners.">
+<div class="w page">
+<Crumbs items={[{ label: 'Build', href: `${BASE_URL}build/` }, { label: 'Assistant set-up' }]} />
+<h1>Assistant set-up</h1>
+<p class="lead">Only what each assistant needs on top of the core skill. Choose yours in the bar above. Every fact shows its status and source.</p>
+
+<section>
+<h2>By assistant</h2>
+<AsstBlocks part="facts" />
+<p class="kvlist">Perplexity and Slackbot steps are on the <a href={`${BASE_URL}connect/`}>Connect page</a>.</p>
+</section>
+
+<section>
+<h2>What else it needs</h2>
+<div class="cards">
+{ASSISTANTS.map((a) => (
+<div class="card" data-asst-block={a.id}>
+<h3>{a.label}</h3>
+<div class="tiles" style="grid-template-columns:1fr;margin-top:8px">{a.needs.map((n) => <div class="tile"><p>{n}</p></div>)}</div>
+{a.alt && <p><b>Without skill upload:</b> {a.alt}</p>}
+</div>
+))}
+</div>
+</section>
+
+<section>
+<h2>Who builds what</h2>
+<div class="cards">
+{D.PA.map((p: any) => <div class="card"><h3>{p[0]}</h3><p><b>{p[1]}</b></p><p>{p[2]}</p></div>)}
+</div>
+</section>
+
+<section>
+<h2>Prerequisites</h2>
+<div class="cards">
+{D.PR.map((r: any) => (
+<div class="card">
+<h3>{r[0]}</h3>
+<p><b>Customers:</b> {r[1]}</p>
+<p><b>Partners and ISVs:</b> {r[2]}</p>
+<p>{r[3]}</p>
+<div class="tmeta"><span class={STATUS[r[5] as 'documented' | 'verify'].cls}>{STATUS[r[5] as 'documented' | 'verify'].label}</span>{r[4] && <a href={r[4]} target="_blank" rel="noopener">Source</a>}</div>
+</div>
+))}
+</div>
+</section>
+</div>
+</Layout>

@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { D } from '../lib/content';
+
+/* A use case writes if the skill it names has write set, so the label follows the data. */
+const writes = (runs: string) => D.SKILLS.some((s: any) => s.write && runs.includes(s.n));
+const cases = D.USE.map((u: any) => ({ who: u[0], title: u[1], why: u[2], runs: u[3], outcome: u[4], writes: writes(u[3]) }));
+---
+<Layout title="Use cases" description="Eight problems the playbook solves, with the prompt or skill that runs each one. Write-capable use cases say so and wait for your approval.">
+<div class="w page">
+<Crumbs items={[{ label: 'Use cases' }]} />
+<h1>Use cases</h1>
+<p class="lead">Each use case names the prompt or skill that runs it. Cases marked <b>Writes (with approval)</b> can create a draft or start a workflow, and wait for your yes first.</p>
+<div class="grid2col">
+{cases.map((u) => (
+<div class="card">
+<div><span class="tag">{u.who}</span>{u.writes ? <span class="tag p">Writes (with approval)</span> : <span class="tag v">Reads only</span>}</div>
+<h3>{u.title}</h3>
+<p>{u.why}</p>
+<p class="kvlist" style="margin-top:8px"><b>Runs:</b> {u.runs}<br /><b>Outcome:</b> {u.outcome}</p>
+</div>
+))}
+</div>
+</div>
+</Layout>
