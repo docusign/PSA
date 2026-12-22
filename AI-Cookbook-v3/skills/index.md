@@ -14,13 +14,17 @@ Core · all teams
 
 ## 2 · Team skills (18)
 
-How skills and automations work
+Skill Runs when you ask for it in chat.
 
-**Skill or automation?** A **skill** runs when you ask for it in chat. An **automation** runs on a schedule with nobody asking. Claude scheduled tasks are documented; other assistants are _verify_. Every write still waits for your approval.
+Automation Runs on a schedule, with nobody asking.
+
+Claude scheduled tasks are documented. Other assistants are _verify_. Every write still waits for your approval.
 
 ### signature-chaser
 
-SalesSkillReads only
+Read only
+
+SalesSkill
 
 Lists envelopes waiting 3+ days and drafts a nudge for each signer.
 
@@ -38,7 +42,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/signat
 
 ### deal-desk-assistant
 
-SalesSkillWrites (with approval)
+Writes (with approval)
+
+SalesSkill
 
 Builds an order form from the approved template as a draft and checks required fields.
 
@@ -56,7 +62,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/deal-d
 
 ### renewal-brief
 
-SalesSkillReads only
+Read only
+
+SalesSkill
 
 One-page account brief: terms, expiry, auto-renewal and governing law.
 
@@ -74,7 +82,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/renewa
 
 ### nudge-sender
 
-SalesSkillWrites (with approval)
+Writes (with approval)
+
+SalesSkill
 
 Sends approved reminders to pending remote signers on an existing envelope.
 
@@ -92,7 +102,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/nudge-
 
 ### vendor-nda-gate
 
-ProcurementSkillWrites (with approval)
+Writes (with approval)
+
+ProcurementSkill
 
 Checks for an existing NDA before drafting a new one.
 
@@ -110,9 +122,11 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/vendor
 
 ### renewal-radar
 
-ProcurementAutomationReads only
+Read only
 
-Lists auto-renewals due in 90 days with open notice windows. Runs weekly as a scheduled task.
+ProcurementAutomation
+
+Lists auto-renewals due in 90 days and works out each notice date. Runs weekly as a scheduled task.
 
 Reads
 
@@ -128,9 +142,11 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/renewa
 
 ### term-comparator
 
-ProcurementSkillReads only
+Read only
 
-Compares payment, termination, liability and governing law across vendors in one table.
+ProcurementSkill
+
+Compares payment terms, governing law and custom provisions across vendors in one table.
 
 Reads
 
@@ -146,13 +162,15 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/term-c
 
 ### onboarding-orchestrator
 
-HRSkillWrites (with approval)
+Writes (with approval)
+
+HRSkill
 
 Finds the onboarding Workflow Builder workflow, confirms inputs and triggers it after approval. Then tracks packet status.
 
 Reads
 
-Workflow Builder workflows, Workflow inputs, Envelope status
+Workflow Builder workflows, Workflow inputs, Envelope status, Recipients
 
 Writes
 
@@ -164,7 +182,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/onboar
 
 ### offer-letter-sender
 
-HRSkillWrites (with approval)
+Writes (with approval)
+
+HRSkill
 
 Drafts an offer letter from the role template for review before anything is sent.
 
@@ -182,9 +202,11 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/offer-
 
 ### policy-ack-tracker
 
-HRAutomationReads only
+Read only
 
-Finds policy acknowledgements still unsigned and groups them for a reminder list.
+HRAutomation
+
+Finds policy acknowledgements still unsigned and groups them by recipient for a reminder list.
 
 Reads
 
@@ -200,7 +222,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/policy
 
 ### contract-intake
 
-LegalSkillWrites (with approval)
+Writes (with approval)
+
+LegalSkill
 
 Turns a contract request into the right CLM workflow with the required inputs.
 
@@ -218,7 +242,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/contra
 
 ### provision-sweep
 
-LegalSkillReads only
+Read only
+
+LegalSkill
 
 Finds agreements by governing law, term or custom provision and flags partial results.
 
@@ -236,7 +262,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/provis
 
 ### expiry-digest
 
-LegalAutomationReads only
+Read only
+
+LegalAutomation
 
 Monthly digest of agreements expiring in the next 120 days, grouped by month, with the top three to review.
 
@@ -254,7 +282,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/expiry
 
 ### quarter-close-audit
 
-Finance and RevOpsSkillReads only
+Read only
+
+Finance and RevOpsSkill
 
 Checks that revenue documents are executed before quarter end and reports the gaps.
 
@@ -272,7 +302,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/quarte
 
 ### terms-outliers
 
-Finance and RevOpsSkillReads only
+Read only
+
+Finance and RevOpsSkill
 
 Flags agreements with payment terms longer than 45 days.
 
@@ -290,13 +322,15 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/terms-
 
 ### account-update-tracker
 
-CX and FINSSkillReads only
+Read only
+
+CX and FINSSkill
 
 Tracks account-update envelopes waiting on customer or staff signers, by step.
 
 Reads
 
-Envelope status
+Envelope status, Recipients
 
 Writes
 
@@ -308,13 +342,15 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/accoun
 
 ### mcp-access-audit
 
-IT and adminSkillReads only
+Read only
 
-Reviews connector set-up before rollout: account, brands, users and approval gates.
+IT and adminSkill
+
+Reviews the account before rollout: account details and users, and where to check MCP access and approvals.
 
 Reads
 
-Account settings, Brands, Users
+Account settings, Users
 
 Writes
 
@@ -326,7 +362,9 @@ Choose an assistant to check[View details →](/PSA/AI-Cookbook-v3/skills/mcp-ac
 
 ### envelope-health
 
-IT and adminAutomationReads only
+Read only
+
+IT and adminAutomation
 
 Daily view of voided, declined and timed-out envelopes with likely causes.
 

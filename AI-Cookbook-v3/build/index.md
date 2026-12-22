@@ -8,25 +8,26 @@ Option A
 
 Best for admins and operations teams who want repeatable workflows that run inside Docusign on approved templates.
 
-1
-
-Confirm your IAM subscription covers Workflow Builder workflows (verify: the plan is not stated in the MCP docs).
-
-2
-
-Upload agreements to Agreement Manager and wait for extraction.
-
-3
-
-Build or import a workflow, set the Agreement Desk routing email, then Save, Review and Publish.
-
-4
-
-Set the start method to From an API call so an assistant can start it.
-
-5
-
-Test the trigger inputs before any real send.
+1.  1
+    
+    Confirm your IAM subscription covers Workflow Builder workflows (verify: the plan is not stated in the MCP docs).
+    
+2.  2
+    
+    Upload agreements to Agreement Manager and wait for extraction.
+    
+3.  3
+    
+    Build or import a workflow, set the Agreement Desk routing email, then Save, Review and Publish.
+    
+4.  4
+    
+    Set the start method to From an API call so an assistant can start it.
+    
+5.  5
+    
+    Test the trigger inputs before any real send.
+    
 
 **Ready assets:** renewal workflow import and document template from the sample agreement pack. Approval happens in the workflow's review steps.
 
@@ -36,29 +37,30 @@ Option B
 
 Best for teams already in Claude, ChatGPT, Microsoft Copilot Studio or Gemini who want one agent that reads Docusign and works with calendar, mail or CRM too.
 
-1
-
-Your admin enables MCP access for the account.
-
-2
-
-Add the official connector (production), or a custom connector with your Integration Key for demo.
-
-3
-
-Install the core docusign-agreements skill.
-
-4
-
-Add team skills, and paste the platform set-up where the tool needs instructions.
-
-5
-
-Run the connector test on the Connect page and confirm the tool call appears in the activity view.
-
-6
-
-Publish to your team's channel once the write approvals behave as expected.
+1.  1
+    
+    Your admin enables MCP access for the account.
+    
+2.  2
+    
+    Add the official connector (production), or a custom connector with your Integration Key for demo.
+    
+3.  3
+    
+    Install the core docusign-agreements skill.
+    
+4.  4
+    
+    Add team skills, and paste the platform set-up where the tool needs instructions.
+    
+5.  5
+    
+    Run the connector test on the Connect page and confirm the tool call appears in the activity view.
+    
+6.  6
+    
+    Publish to your team's channel once the write approvals behave as expected.
+    
 
 **Ready assets:** core skill, team skills, platform set-up and the prompts by role.
 
@@ -74,7 +76,7 @@ Publish to your team's channel once the write approvals behave as expected.
 
 Turn prompts from this playbook into a SKILL.md for your assistant. Everything runs in your browser. The file is assembled only from the prompts you choose, with no AI calls.
 
-Interactive tool, six steps: pick a persona, choose and order prompts, describe what you need, name the skill, review SKILL.md, and see the install steps for your assistant.
+Interactive tool, five steps: pick a persona, choose and order prompts by describing what you need, name the skill, review SKILL.md, and see the install steps for your assistant.
 
 ## Blueprints
 
@@ -82,7 +84,7 @@ Legal
 
 ### Renewal Desk
 
-Weekly schedule. Filters agreements by expiry and renewal type, posts a digest.
+Weekly schedule. Filters agreements by expiry and renewal type and prepares a digest. Posting it to Slack or email needs another connector in your AI assistant.
 
 Legal
 
@@ -112,7 +114,7 @@ IT and admin
 
 ### Account Audit Agent (read-only)
 
-Starter agent: audits an account's templates, workflows and MCP settings. Reads only.
+Starter agent: reviews an account's users, templates and workflows. It cannot read MCP settings. Reads only.
 
 [Assistant set-up and prerequisites →](/PSA/AI-Cookbook-v3/build/platforms/)
 

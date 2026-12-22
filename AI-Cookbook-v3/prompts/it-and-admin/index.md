@@ -4,9 +4,9 @@ Roll out MCP access safely, and spot failed or timed-out envelopes early.
 
 ### It can
 
-Check the connector set-up for the account
+Read account details
 
-Review brands and users
+Review users (admin rights needed)
 
 Report failed, declined and timed-out envelopes daily
 
@@ -20,8 +20,6 @@ These prompts run in your assistant once the Docusign connector is added. [Conne
 
 ## Start with
 
-[mcp-access-audit](/PSA/AI-Cookbook-v3/skills/mcp-access-audit/) · [envelope-health](/PSA/AI-Cookbook-v3/skills/envelope-health/)
-
 ## Starter prompts
 
 No starter prompts for this role. See the additional prompts below.
@@ -30,56 +28,86 @@ Additional prompts (6)
 
 ### Account set-up
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
 
-Show the account name and the brands configured on it.
+Read only
 
-Tools: getAccount · getBrands
+Show the account name and plan details.
+
+Tools: 
 
 ### User review
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
 
-List active users on the account and their roles.
+Read only
 
-Tools: getUsers
+List active users on the account. This needs admin rights.
+
+Tools: 
 
 ### Workflow usage audit
 
-AdditionalWorkflows: Workflow Builder and CLMRead only
+AdditionalWorkflows: Workflow Builder and CLM
+
+Read only
 
 List all published Workflow Builder workflows and flag any that have not been started in 30 days.
 
-Tools: getWorkflowsList · getWorkflowInstancesList
+Tools:  · 
 
 ### Trigger readiness
 
-AdditionalWorkflows: Workflow Builder and CLMRead only
+AdditionalWorkflows: Workflow Builder and CLM
+
+Read only
 
 Which workflows use the From an API call start method, and which cannot be triggered by an assistant?
 
-Tools: getWorkflowsList · getWorkflowTriggerRequirements
+Tools:  · 
 
 ### Health check
 
-AdditionaleSignature: envelopes, recipients and templatesRead only
+AdditionaleSignature: envelopes, recipients and templates
+
+Read only
 
 Summarize envelope volume by status for the last 30 days.
 
-Tools: getEnvelopes
+Tools: 
 
 ### Failure review
 
-AdditionaleSignature: envelopes, recipients and templatesRead only
+AdditionaleSignature: envelopes, recipients and templates
+
+Read only
 
 List envelopes voided or declined this week, with the sender for each.
 
-Tools: getEnvelopes
+Tools: 
 
 ## Skills for this role
 
 Install the core skill first, then add the team skills.
 
-[docusign-agreements (core)](/PSA/AI-Cookbook-v3/skills/docusign-agreements/) · [mcp-access-audit](/PSA/AI-Cookbook-v3/skills/mcp-access-audit/) · [envelope-health](/PSA/AI-Cookbook-v3/skills/envelope-health/)
+[Core · all teams
+
+### docusign-agreements
+
+The rules every skill follows. Install this first.
+
+](/PSA/AI-Cookbook-v3/skills/docusign-agreements/)[Skill
+
+### mcp-access-audit
+
+Reviews the account before rollout: account details and users, and where to check MCP access and approvals.
+
+](/PSA/AI-Cookbook-v3/skills/mcp-access-audit/)[Automation
+
+### envelope-health
+
+Daily view of voided, declined and timed-out envelopes with likely causes.
+
+](/PSA/AI-Cookbook-v3/skills/envelope-health/)
 
 Source: /PSA/AI-Cookbook-v3/prompts/it-and-admin/

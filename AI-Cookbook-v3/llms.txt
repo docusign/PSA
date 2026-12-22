@@ -31,17 +31,17 @@ Each page has a Markdown version at the same path ending in index.md. Prompts ar
 - [docusign-agreements (core skill)](/PSA/AI-Cookbook-v3/skills/docusign-agreements/index.md): The core skill: read-first, approve-before-write rules, tool order and output format. Install it before any team skill.
 - [envelope-health](/PSA/AI-Cookbook-v3/skills/envelope-health/index.md): Daily view of voided, declined and timed-out envelopes with likely causes.
 - [expiry-digest](/PSA/AI-Cookbook-v3/skills/expiry-digest/index.md): Monthly digest of agreements expiring in the next 120 days, grouped by month, with the top three to review.
-- [mcp-access-audit](/PSA/AI-Cookbook-v3/skills/mcp-access-audit/index.md): Reviews connector set-up before rollout: account, brands, users and approval gates.
+- [mcp-access-audit](/PSA/AI-Cookbook-v3/skills/mcp-access-audit/index.md): Reviews the account before rollout: account details and users, and where to check MCP access and approvals.
 - [nudge-sender](/PSA/AI-Cookbook-v3/skills/nudge-sender/index.md): Sends approved reminders to pending remote signers on an existing envelope.
 - [offer-letter-sender](/PSA/AI-Cookbook-v3/skills/offer-letter-sender/index.md): Drafts an offer letter from the role template for review before anything is sent.
 - [onboarding-orchestrator](/PSA/AI-Cookbook-v3/skills/onboarding-orchestrator/index.md): Finds the onboarding Workflow Builder workflow, confirms inputs and triggers it after approval. Then tracks packet status.
-- [policy-ack-tracker](/PSA/AI-Cookbook-v3/skills/policy-ack-tracker/index.md): Finds policy acknowledgements still unsigned and groups them for a reminder list.
+- [policy-ack-tracker](/PSA/AI-Cookbook-v3/skills/policy-ack-tracker/index.md): Finds policy acknowledgements still unsigned and groups them by recipient for a reminder list.
 - [provision-sweep](/PSA/AI-Cookbook-v3/skills/provision-sweep/index.md): Finds agreements by governing law, term or custom provision and flags partial results.
 - [quarter-close-audit](/PSA/AI-Cookbook-v3/skills/quarter-close-audit/index.md): Checks that revenue documents are executed before quarter end and reports the gaps.
 - [renewal-brief](/PSA/AI-Cookbook-v3/skills/renewal-brief/index.md): One-page account brief: terms, expiry, auto-renewal and governing law.
-- [renewal-radar](/PSA/AI-Cookbook-v3/skills/renewal-radar/index.md): Lists auto-renewals due in 90 days with open notice windows. Runs weekly as a scheduled task.
+- [renewal-radar](/PSA/AI-Cookbook-v3/skills/renewal-radar/index.md): Lists auto-renewals due in 90 days and works out each notice date. Runs weekly as a scheduled task.
 - [signature-chaser](/PSA/AI-Cookbook-v3/skills/signature-chaser/index.md): Lists envelopes waiting 3+ days and drafts a nudge for each signer.
-- [term-comparator](/PSA/AI-Cookbook-v3/skills/term-comparator/index.md): Compares payment, termination, liability and governing law across vendors in one table.
+- [term-comparator](/PSA/AI-Cookbook-v3/skills/term-comparator/index.md): Compares payment terms, governing law and custom provisions across vendors in one table.
 - [terms-outliers](/PSA/AI-Cookbook-v3/skills/terms-outliers/index.md): Flags agreements with payment terms longer than 45 days.
 - [vendor-nda-gate](/PSA/AI-Cookbook-v3/skills/vendor-nda-gate/index.md): Checks for an existing NDA before drafting a new one.
 
@@ -50,10 +50,18 @@ Each page has a Markdown version at the same path ending in index.md. Prompts ar
 - [Assistant set-up](/PSA/AI-Cookbook-v3/build/platforms/index.md): For each assistant: where a skill goes, the file format, the plan, scheduled tasks and what else is needed. Plus who builds what, and the prerequisites for customers and partners.
 
 ## Use cases
-- [Use cases](/PSA/AI-Cookbook-v3/use-cases/index.md): Eight problems the playbook solves, with the prompt or skill that runs each one. Write-capable use cases say so and wait for your approval.
+- [Use cases](/PSA/AI-Cookbook-v3/use-cases/index.md): Real jobs the playbook handles, with the steps, the prompts and skills that run them, and what each one cannot do.
+- [Catch auto-renewals before the notice window closes](/PSA/AI-Cookbook-v3/use-cases/auto-renewals/index.md): List agreements that auto-renew soon, with the notice date worked out for each.
+- [Chase only what is stuck](/PSA/AI-Cookbook-v3/use-cases/chase-stuck-signatures/index.md): Find envelopes waiting on a signer for three days or more, and draft the nudge for each.
+- [Check for an NDA before sending a new one](/PSA/AI-Cookbook-v3/use-cases/nda-before-new-one/index.md): Find out whether an NDA already exists for a vendor, and draft one only if it does not.
+- [Get new-hire paperwork moving](/PSA/AI-Cookbook-v3/use-cases/new-hire-paperwork/index.md): See who is holding onboarding packets, chase policy acknowledgements, and start the onboarding workflow.
+- [Quarter-end: nothing signed is missing](/PSA/AI-Cookbook-v3/use-cases/quarter-end-check/index.md): Match open order forms and SOWs against executed agreements before the quarter closes.
+- [Renewal prep in one brief](/PSA/AI-Cookbook-v3/use-cases/renewal-prep/index.md): Get a customer's terms, dates and renewal type in one answer before the call.
+- [See custom terms before agreeing to a discount](/PSA/AI-Cookbook-v3/use-cases/custom-terms-before-discount/index.md): List the custom provisions recorded on other customer agreements, with links to review.
+- [Spot stuck account updates early](/PSA/AI-Cookbook-v3/use-cases/stuck-account-updates/index.md): Group account-update envelopes by step and days outstanding, and flag anything over five days.
 
 ## Reference
-- [FAQ](/PSA/AI-Cookbook-v3/faq/index.md): Plans for each assistant, whether ChatGPT and Copilot take skills, how to install the core skill, partial results, drafts and approvals, and step-by-step Copilot Studio set-up.
-- [Tool names](/PSA/AI-Cookbook-v3/reference/tools/index.md): Docusign MCP tool names used in this playbook, what each one is for, and the gotcha to watch for. Names not on Docusign's tool list are marked verify.
-- [Troubleshooting](/PSA/AI-Cookbook-v3/reference/troubleshooting/index.md): Common symptoms, likely causes and fixes when connecting Docusign to an AI tool.
+- [FAQ](/PSA/AI-Cookbook-v3/faq/index.md): Plans for each assistant, whether each one takes skills, how to install the core skill, partial results, drafts and approvals, and set-up for every assistant and desktop app.
+- [Tool names](/PSA/AI-Cookbook-v3/reference/tools/index.md): Docusign MCP tools: what each one does, its inputs and limits, whether it reads or changes data, and which assistants it works with.
+- [Troubleshooting](/PSA/AI-Cookbook-v3/reference/troubleshooting/index.md): Symptoms, causes and fixes for connecting Docusign MCP to an AI assistant, plans, results that look wrong, drafts and sends, workflows and skills.
 

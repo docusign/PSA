@@ -10,7 +10,7 @@ List account openings with missing fields or signers
 
 ### It won't
 
-Contact customers
+Contact customers without your yes
 
 Change customer data in your systems
 
@@ -18,88 +18,118 @@ These prompts run in your assistant once the Docusign connector is added. [Conne
 
 ## Start with
 
-[Account-update envelopes stuck](/PSA/AI-Cookbook-v3/prompts/cx-and-fins-operations/#cx-and-fins-operations-account-update-envelopes-stuck) · [account-update-tracker](/PSA/AI-Cookbook-v3/skills/account-update-tracker/)
+[Account-update envelopes stuck](/PSA/AI-Cookbook-v3/prompts/cx-and-fins-operations/#cx-and-fins-operations-account-update-envelopes-stuck)
 
 ## Starter prompts
 
 ### Account-update envelopes stuck
 
-StarterReads envelopesRead only
+StarterReads envelopes
 
-List account-update envelopes sent in the last 30 days that are still waiting on a customer or staff signer. Group by step and days outstanding. Highlight anything over 5 days.
+Read only
 
-Tools: getEnvelopes · search\_text 'account'
+List account-update envelopes sent in the last 30 days whose subject contains \[SUBJECT TEXT\] and that are still waiting on a customer or staff signer. Group by step and days outstanding. Highlight anything over 5 days. Do not contact customers.
+
+Tools:  ·  · search\_text
 
 ### Account-opening packets with missing fields
 
-StarterReads agreementsRead only
+StarterReads envelopes
 
-For account-opening agreements sent this month, list any with blank required fields or missing signers. Show counts by status. Do not contact customers.
+Read only
 
-Tools: getAllAgreements · getAgreementDetails
+List account-opening envelopes sent this month that are not completed. For each, show the recipients who have not signed and any blank required fields, using the recipients' tab values. Show counts by status. Do not contact customers.
+
+Tools:  ·  · 
 
 Additional prompts (7)
 
 ### Account documents
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
+
+Read only
 
 Show the agreements on file for \[CUSTOMER\] and their status.
 
-Tools: getAllAgreements
+Tools: 
 
 ### Data completeness
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
 
-Which account-opening agreements have no expiration date recorded?
+Read only
 
-Tools: getAllAgreements
+List account-opening agreements and flag any with no expiration date in the returned fields. Say the result is a partial scan.
+
+Tools: 
 
 ### Custom terms check
 
-AdditionalAgreement insights: clauses and riskRead only
+AdditionalAgreement insights: clauses and risk
+
+Read only
 
 Summarize custom provisions in our account-opening agreements against the standard set. Flag differences.
 
-Tools: getAgreementDetails
+Tools: 
 
 ### Workflow inventory
 
-AdditionalWorkflows: Workflow Builder and CLMRead only
+AdditionalWorkflows: Workflow Builder and CLM
+
+Read only
 
 List the Workflow Builder workflows for account updates and the inputs each one needs.
 
-Tools: getWorkflowsList · getWorkflowTriggerRequirements
+Tools:  · 
 
 ### Run status
 
-AdditionalWorkflows: Workflow Builder and CLMRead only
+AdditionalWorkflows: Workflow Builder and CLM
+
+Read only
 
 Show the running account-update workflow instances and the step each one is on.
 
-Tools: getWorkflowInstancesList
+Tools: 
 
 ### Stuck account updates
 
-AdditionaleSignature: envelopes, recipients and templatesRead only
+AdditionaleSignature: envelopes, recipients and templates
+
+Read only
 
 Show account-update envelopes waiting on a signer for more than 5 days, with the recipient for each.
 
-Tools: getEnvelopes · listRecipients
+Tools:  · 
 
 ### Reminder · writes
 
-AdditionaleSignature: envelopes, recipients and templatesWrites (with approval)
+AdditionaleSignature: envelopes, recipients and templates
 
-Send a reminder to the recipient on \[ENVELOPE NAME\] and tell me when it expires. Confirm with me before you send, remind, trigger or change anything.
+Writes (with approval)
 
-Tools: sendReminder
+Send a reminder for \[ENVELOPE NAME\]. The reminder reaches every pending remote recipient on the envelope, so first show me who will get it and when the envelope expires. Confirm with me before you send, remind, trigger or change anything.
+
+Tools: 
 
 ## Skills for this role
 
 Install the core skill first, then add the team skills.
 
-[docusign-agreements (core)](/PSA/AI-Cookbook-v3/skills/docusign-agreements/) · [account-update-tracker](/PSA/AI-Cookbook-v3/skills/account-update-tracker/)
+[Core · all teams
+
+### docusign-agreements
+
+The rules every skill follows. Install this first.
+
+](/PSA/AI-Cookbook-v3/skills/docusign-agreements/)[Skill
+
+### account-update-tracker
+
+Tracks account-update envelopes waiting on customer or staff signers, by step.
+
+](/PSA/AI-Cookbook-v3/skills/account-update-tracker/)
 
 Source: /PSA/AI-Cookbook-v3/prompts/cx-and-fins-operations/

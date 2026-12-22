@@ -24,29 +24,30 @@ Illustrative sample data. Nothing is sent or reminded until you approve. If a fi
 
 ## Start in three steps
 
-1
-
-### Connect Docusign
-
-Your admin turns on MCP access, then you add the Docusign connector to your AI tool. Production is the default. Demo accounts use a custom connector with your Integration Key.
-
-[Connect steps →](/PSA/AI-Cookbook-v3/connect/)
-
-2
-
-### Copy a prompt
-
-Pick your role on the Prompts page, copy a prompt, replace the \[brackets\] and run it. Read-only prompts answer straight away.
-
-[Prompts by role →](/PSA/AI-Cookbook-v3/prompts/)
-
-3
-
-### Install a skill
-
-Install the core docusign-agreements skill once, so answers follow our rules. Then add team skills, or build your own in the Skill builder.
-
-[Skill builder →](/PSA/AI-Cookbook-v3/build/#skill-builder)
+1.  1
+    
+    ### Connect Docusign
+    
+    Your admin turns on MCP access, then you add the Docusign connector to your AI tool. Production is the default. Demo accounts use a custom connector with your Integration Key.
+    
+    [Connect steps →](/PSA/AI-Cookbook-v3/connect/)
+    
+2.  2
+    
+    ### Ask your first question
+    
+    Pick your role on the Prompts page, copy a prompt, replace the \[brackets\] and run it. Read-only prompts answer straight away.
+    
+    [Prompts by role →](/PSA/AI-Cookbook-v3/prompts/)
+    
+3.  3
+    
+    ### Make it repeatable
+    
+    Install the core docusign-agreements skill once, so answers follow our rules. Then add team skills, or build your own in the Skill builder.
+    
+    [Skill builder →](/PSA/AI-Cookbook-v3/build/#skill-builder)
+    
 
 ## Find what you need
 
@@ -62,6 +63,8 @@ Install the core docusign-agreements skill once, so answers follow our rules. Th
 
 [Use cases](/PSA/AI-Cookbook-v3/use-cases/) — Eight problems this solves, and the prompt or skill that runs each one.
 
-[FAQ and reference](/PSA/AI-Cookbook-v3/faq/) — Plans, approvals, tool names and troubleshooting.
+[FAQ](/PSA/AI-Cookbook-v3/faq/) — Plans, approvals, skill support and set-up for each assistant.
+
+[Troubleshooting](/PSA/AI-Cookbook-v3/reference/troubleshooting/) — Connection errors, missing tools, partial results and duplicate drafts, with the fix for each.
 
 Source: /PSA/AI-Cookbook-v3/
