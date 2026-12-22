@@ -22,120 +22,170 @@ These prompts run in your assistant once the Docusign connector is added. [Conne
 
 ## Start with
 
-[Onboarding status board](/PSA/AI-Cookbook-v3/prompts/hr-operations/#hr-operations-onboarding-status-board) · [onboarding-orchestrator](/PSA/AI-Cookbook-v3/skills/onboarding-orchestrator/) · [policy-ack-tracker](/PSA/AI-Cookbook-v3/skills/policy-ack-tracker/)
+[Onboarding status board](/PSA/AI-Cookbook-v3/prompts/hr-operations/#hr-operations-onboarding-status-board)
 
 ## Starter prompts
 
 ### Onboarding status board
 
-StarterReads envelopesRead only
+StarterReads envelopes
+
+Read only
 
 Show every onboarding packet sent in the last 14 days. For each new hire, list who still needs to sign, which step they are on, and days outstanding. Highlight anything over 5 days.
 
-Tools: getEnvelopes · waiting\_for\_others
+Tools:  ·  · waiting\_for\_others
 
 ### Offer letter draft from template
 
-StarterCreates draft on approvalWrites (with approval)
+StarterCreates draft on approval
+
+Writes (with approval)
 
 List my offer letter templates and their required fields. Prepare a draft envelope for \[candidate, email, role, start date\] saved as created, not sent, and show it to me. Confirm with me before you send, remind, trigger or change anything.
 
-Tools: getTemplates · createEnvelope (status created)
+Tools:  · 
 
 ### Start the onboarding workflow
 
-StarterRuns workflow on approvalWrites (with approval)
+StarterRuns workflow on approval
+
+Writes (with approval)
 
 List the Workflow Builder workflows available to me. Show the inputs the onboarding workflow needs for \[employee name\]. Confirm the inputs with me, then wait for my yes before triggering it. Confirm with me before you send, remind, trigger or change anything.
 
-Tools: getWorkflowsList · getWorkflowTriggerRequirements · triggerWorkflow
+Tools:  ·  · 
 
 ### Policy acknowledgements not yet signed
 
-StarterReads envelopesRead only
+StarterReads envelopes
+
+Read only
 
 Which employees have not yet signed the \[policy name\] acknowledgement sent on or after \[date\]? Group by status and give a reminder-ready list. Do not send reminders.
 
-Tools: getEnvelopes · search\_text
+Tools:  ·  · search\_text
 
 Additional prompts (9)
 
 ### Onboarding paperwork status
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
 
-Show the onboarding agreements sent this month and their status.
+Read only
 
-Tools: getAllAgreements
+Show the onboarding envelopes sent this month and their status.
+
+Tools:  · 
 
 ### Document checklist
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
+
+Read only
 
 Summarize which onboarding documents are in use for a \[ROLE\] hire and which are missing.
 
-Tools: getAllAgreements
+Tools: 
 
-### Clause inventory
+### Custom provision inventory
 
-AdditionalAgreement insights: clauses and riskRead only
+AdditionalAgreement insights: clauses and risk
 
-Which employment agreements have a custom non-compete or notice clause? Quote each clause and name the agreement.
+Read only
 
-Tools: getAllAgreements · getAgreementDetails
+Which employment agreements have a custom provision named like non-compete or notice? List each provision's name and recorded value, and the agreement. Do not quote clause text.
 
-### Missing signed offers
+Tools:  · 
 
-AdditionalAgreement insights: clauses and riskRead only
+### Unsigned offers
 
-Which offer letters have a start date that has passed without a signed copy on file?
+AdditionalAgreement insights: clauses and risk
 
-Tools: getAllAgreements
+Read only
+
+List offer-letter envelopes sent in the last \[N\] days that are not completed, with the recipient and days waiting.
+
+Tools:  · 
 
 ### Workflow inventory
 
-AdditionalWorkflows: Workflow Builder and CLMRead only
+AdditionalWorkflows: Workflow Builder and CLM
+
+Read only
 
 List the onboarding workflows available and the inputs each one needs.
 
-Tools: getWorkflowsList · getWorkflowTriggerRequirements
+Tools:  · 
 
 ### Run status
 
-AdditionalWorkflows: Workflow Builder and CLMRead only
+AdditionalWorkflows: Workflow Builder and CLM
+
+Read only
 
 Show the onboarding workflow runs for \[NEW HIRE\] and the step they are on.
 
-Tools: getWorkflowInstancesList
+Tools: 
 
 ### Onboarding status board
 
-AdditionaleSignature: envelopes, recipients and templatesRead only
+AdditionaleSignature: envelopes, recipients and templates
+
+Read only
 
 Show onboarding envelopes sent in the last 14 days: who still needs to sign and how many days each has been out.
 
-Tools: getEnvelopes · listRecipients
+Tools:  · 
 
 ### Offer draft · writes
 
-AdditionaleSignature: envelopes, recipients and templatesWrites (with approval)
+AdditionaleSignature: envelopes, recipients and templates
+
+Writes (with approval)
 
 Create an offer letter draft for \[CANDIDATE, EMAIL, ROLE, START DATE\] from the offer template, saved as a draft and not sent. Confirm with me before you send, remind, trigger or change anything.
 
-Tools: getTemplates · createEnvelope
+Tools:  · 
 
 ### Recipient change · writes
 
-AdditionaleSignature: envelopes, recipients and templatesWrites (with approval)
+AdditionaleSignature: envelopes, recipients and templates
+
+Writes (with approval)
 
 Change the recipient on the \[ENVELOPE NAME\] envelope from \[OLD EMAIL\] to \[NEW EMAIL\]. Confirm with me before you send, remind, trigger or change anything.
 
-Tools: updateEnvelopeRecipients
+Tools: 
 
 ## Skills for this role
 
 Install the core skill first, then add the team skills.
 
-[docusign-agreements (core)](/PSA/AI-Cookbook-v3/skills/docusign-agreements/) · [onboarding-orchestrator](/PSA/AI-Cookbook-v3/skills/onboarding-orchestrator/) · [offer-letter-sender](/PSA/AI-Cookbook-v3/skills/offer-letter-sender/) · [policy-ack-tracker](/PSA/AI-Cookbook-v3/skills/policy-ack-tracker/)
+[Core · all teams
+
+### docusign-agreements
+
+The rules every skill follows. Install this first.
+
+](/PSA/AI-Cookbook-v3/skills/docusign-agreements/)[Skill
+
+### onboarding-orchestrator
+
+Finds the onboarding Workflow Builder workflow, confirms inputs and triggers it after approval. Then tracks packet status.
+
+](/PSA/AI-Cookbook-v3/skills/onboarding-orchestrator/)[Skill
+
+### offer-letter-sender
+
+Drafts an offer letter from the role template for review before anything is sent.
+
+](/PSA/AI-Cookbook-v3/skills/offer-letter-sender/)[Automation
+
+### policy-ack-tracker
+
+Finds policy acknowledgements still unsigned and groups them by recipient for a reminder list.
+
+](/PSA/AI-Cookbook-v3/skills/policy-ack-tracker/)
 
 Source: /PSA/AI-Cookbook-v3/prompts/hr-operations/

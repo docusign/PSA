@@ -30,56 +30,74 @@ Additional prompts (6)
 
 ### Scope a partner build
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
 
-Which Docusign MCP tools work on production accounts, and which need a developer or demo account? Cite the docs.
+Read only
 
-Tools: searchDocusignDocs
+Which Docusign MCP tools work on production accounts, and which need a developer or demo account? Cite the docs. This tool works on demo accounts only.
+
+Tools: 
 
 ### Scope check
 
-AdditionalAgreement insights: discoveryRead only
+AdditionalAgreement insights: discovery
 
-Which scopes are needed to read agreement terms and to create envelopes? Cite the docs.
+Read only
 
-Tools: searchDocusignDocs
+Which scopes are needed to read agreement terms and to create envelopes? Cite the docs. This tool works on demo accounts only.
+
+Tools: 
 
 ### Design review
 
-AdditionalAgreement insights: clauses and riskRead only
+AdditionalAgreement insights: clauses and risk
 
-Suggest best practices for an agent that reads agreement terms and flags clauses for legal review.
+Read only
 
-Tools: suggestBestPractices
+Suggest best practices for an agent that reads agreement terms and flags custom provisions for legal review. This tool works on demo accounts only.
 
-### Trigger design
+Tools: 
 
-AdditionalWorkflows: Workflow Builder and CLMRead only
+### Trigger inputs
 
-What trigger requirements would a partner app need to expose before a Workflow Builder workflow can be started?
+AdditionalWorkflows: Workflow Builder and CLM
 
-Tools: getWorkflowTriggerRequirements
+Read only
+
+List my Workflow Builder workflows and the trigger inputs each one needs, so I can see what a partner app must supply.
+
+Tools:  · 
 
 ### Allowlist request prep
 
-AdditionaleSignature: envelopes, recipients and templatesRead only
+AdditionaleSignature: envelopes, recipients and templates
 
-Draft the summary for an Integration Key allowlist request for \[PARTNER\], listing tools and scopes. Do not submit it.
+Read only
 
-Tools: searchDocusignDocs
+Draft the summary for an Integration Key allowlist request for \[PARTNER\], listing tools and scopes. Do not submit it. This tool works on demo accounts only.
+
+Tools: 
 
 ### Operations design
 
-AdditionaleSignature: envelopes, recipients and templatesRead only
+AdditionaleSignature: envelopes, recipients and templates
 
-Suggest token refresh and approval-gate practices for an agent that runs unattended jobs.
+Read only
 
-Tools: suggestBestPractices
+Suggest token refresh and approval-gate practices for an agent that runs unattended jobs. This tool works on demo accounts only.
+
+Tools: 
 
 ## Skills for this role
 
 Install the core skill first, then add the team skills.
 
-[docusign-agreements (core)](/PSA/AI-Cookbook-v3/skills/docusign-agreements/)
+[Core · all teams
+
+### docusign-agreements
+
+The rules every skill follows. Install this first.
+
+](/PSA/AI-Cookbook-v3/skills/docusign-agreements/)
 
 Source: /PSA/AI-Cookbook-v3/prompts/partner-and-isv-builder/

@@ -4,227 +4,428 @@ Your admin turns on MCP access once. Then you add the Docusign connector to your
 
 ## Three steps
 
-1
-
-Your Docusign admin turns on MCP access for the account. Admins can turn MCP access on or off. The exact menu path (Admin → Integrations → MCP Connections) is unconfirmed.
-
-verify[Source](https://developers.docusign.com/platform/mcp-server/connectors)
-
-2
-
-Add the Docusign connector in your AI tool: the official connector for production, or a custom connector with your Integration Key for demo. Use the steps for your assistant below.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/connectors)
-
-3
-
-Run the connector test below and confirm your AI tool shows a Docusign tool call.
+1.  1
+    
+    Your Docusign account administrator turns on MCP access: Admin > Integrations > MCP Connections, set the MCP access toggle, then Save. It takes about 10 minutes to apply.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-595.html&_LANG=enus)
+    
+2.  2
+    
+    Add the Docusign connector in your AI assistant. Use the steps for your assistant below. Production uses the official connector. Demo uses a custom connector with your Integration Key.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/connectors)
+    
+3.  3
+    
+    Run the connector test below and confirm your assistant shows a Docusign tool call.
+    
 
 ## Set up your assistant
 
-Choose your assistant in the bar above to see only its steps.
-
-### Claude
-
-1
-
-Demo or build: Avatar > Settings > Connectors > Add. Name it, enter https://mcp-d.docusign.com/mcp as the server URL, choose Continue, then Continue anyway.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/anthropic-claude)
-
-2
-
-Under OAuth client, choose Use your own OAuth client. Enter your Integration Key as the OAuth client ID and the client secret. Select Add, then Connect, then Allow Access.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/anthropic-claude)
-
-3
-
-In Docusign Apps and Keys, add the redirect URIs https://claude.ai/api/mcp/auth\_callback and https://claude.com/api/mcp/auth\_callback.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/custom-connectors)
-
-4
-
-Production: the official connector. The support article did not load, so its menu clicks are unconfirmed.
-
-verify[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=con54692874-8229-4739-916f-fdb70778038a.html&_LANG=enus)
-
-### ChatGPT
-
-1
-
-Turn on Developer mode in ChatGPT.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/openai-chatgpt)
-
-2
-
-Avatar (bottom left) > Settings > Plugins > Browse plugins > + (New Plugin). Name it, set Connection to https://mcp-d.docusign.com/mcp, and set Authentication to OAuth.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/openai-chatgpt)
-
-3
-
-Copy the callback URL from ChatGPT's Advanced OAuth Settings into the redirect URIs in Docusign Apps and Keys. Enter the Integration Key as the OAuth Client ID and the secret as the OAuth Client Secret.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/openai-chatgpt)
-
-4
-
-Select I understand and want to continue, then Create. Sign in and select Allow Access.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/openai-chatgpt)
-
-5
-
-Enable the Docusign app: this step is not in Docusign's ChatGPT page. The official connector article did not load.
-
-verify[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=on203761d9-ec8f-4767-b84c-08fa72a1a49d.html&_LANG=enus)
-
-### Microsoft Copilot (Copilot Studio)
-
-1
-
-Demo: sign in to Copilot Studio, then Agents > New agent. Open the agent's three-dot menu > Settings > AI & behaviour > Orchestration, turn on Allow other agents to connect, then Done.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/microsoft-copilot)
-
-2
-
-On the agent's Tools page, select + and filter by Model Context Protocol. Pick Docusign MCP Server, select Not Connected > Create new connection, then Allow Access, then Add.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/microsoft-copilot)
-
-3
-
-Or, in Copilot Studio's own wizard: Tools > Add a tool > New tool > Model Context Protocol. Enter the server name, description and Server URL, then choose the authentication type.
-
-Documented[Source](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent)
-
-4
-
-Save, then Publish.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/microsoft-copilot)
-
-### Gemini
-
-1
-
-Official connector for production. The Docusign support article for Gemini Enterprise did not load, so its steps are unconfirmed.
-
-verify[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=con7d418007-d283-41eb-8ea6-6d28e80c161d.html&_LANG=enus)
-
-2
-
-Custom connector: not available for Gemini Enterprise, per Docusign's connector table.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/connectors)
-
-### GitHub Copilot
-
-1
-
-In VS Code, open the Command Palette and run MCP: Add Server.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
-
-2
-
-Choose the HTTP protocol. Enter the server URL https://mcp-d.docusign.com/mcp and press Enter.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
-
-3
-
-Choose Global or Workspace as the configuration target. The config file path is not stated.
-
-verify[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
-
-### Other
-
-1
-
-Resource URL: https://mcp-d.docusign.com/mcp. Authorization server base URL: https://mcp-d.docusign.com.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/custom-connectors)
-
-2
-
-Authentication URL: https://account-d.docusign.com/oauth/auth. Token URL: https://account-d.docusign.com/oauth/token. Client ID: your Integration Key.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/custom-connectors)
-
-3
-
-Production: OAuth with the scopes you need, an Integration Key approved for production, and a review of how your tool stores and processes Docusign data.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/connectors)
-
-### Perplexity
-
-1
-
-Perplexity Pro or Perplexity Max account, per Docusign's page.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/perplexity)
-
-2
-
-Docusign: Apps and Keys > Add App and Integration Key. Copy the Integration Key, select Add Secret Key, and add redirect URIs https://www.perplexity.ai/rest/connections/oauth\_callback and https://enterprise.perplexity.ai/rest/connections/oauth\_callback.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/perplexity)
-
-3
-
-Perplexity: Avatar > All Settings > Computer > Connectors > Custom connector > + Add MCP connector. Enter the MCP Server URL https://mcp-d.docusign.com/mcp, open Advanced, set Authentication to OAuth, and enter the Integration Key as Client ID and the secret as Client Secret.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/perplexity)
-
-4
-
-Set Transport to Streamable HTTP and Network access to Public, then Add. Add the connector from the Connectors search, and sign in to Docusign when asked.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/perplexity)
-
-5
-
-Saved instruction: Perplexity has no confirmed saved-prompt menu. Paste the compact instruction into a new chat, then confirm where to save it.
-
-verify
-
-### Slackbot
-
-1
-
-Docusign developer account (demo). Plan tiers are not stated. Production: see the Docusign support article.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/slackbot)
-
-2
-
-Docusign demo: Apps and Keys > Add App and Integration Key. Copy the Integration Key and secret, then add the redirect URI https://oauth2.slack.com/external/auth/callback.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/slackbot)
-
-3
-
-Slack API (api.slack.com/apps): Create New App > Blank app. Under OAuth & Permissions, add the Bot Token Scope mcp:connect. Under MCP Servers > Get Started, enter https://mcp-d.docusign.com/mcp and Manual OAuth values, then Save.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/slackbot)
-
-4
-
-Slack workspace: Agents & apps > Slackbot > Apps > Manage apps, then add the Docusign connector and Allow Access.
-
-Documented[Source](https://developers.docusign.com/platform/mcp-server/slackbot)
-
-5
-
-Saved instruction or channel instruction: not stated by Docusign. Verify before use.
-
-verify
+Each assistant opens its own steps. Choose one in the bar above to open it directly.
+
+Claude4 steps
+
+1.  1
+    
+    Open claude.ai or Claude Desktop. Go to Customize > Connectors, select + and then Browse Connectors.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskaae913c2-c79e-43bd-b32f-f629e5ce358f.html&_LANG=enus)
+    
+2.  2
+    
+    Search for Docusign and select + to connect. Sign in to your Docusign production account and select Allow Access.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskaae913c2-c79e-43bd-b32f-f629e5ce358f.html&_LANG=enus)
+    
+3.  3
+    
+    Test with: List my account information for me.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskaae913c2-c79e-43bd-b32f-f629e5ce358f.html&_LANG=enus)
+    
+4.  4
+    
+    Team or Enterprise: an Owner adds the connector for the organisation at Organization settings > Connectors > Browse connectors > Add to your team. Each person still signs in to Docusign themselves.
+    
+    Documented[Source](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
+    
+
+Claude Desktop4 steps
+
+1.  1
+    
+    Open Claude Desktop. Go to Customize > Connectors, select + and then Browse Connectors.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskaae913c2-c79e-43bd-b32f-f629e5ce358f.html&_LANG=enus)
+    
+2.  2
+    
+    Search for Docusign, select + to connect, sign in to Docusign and select Allow Access.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskaae913c2-c79e-43bd-b32f-f629e5ce358f.html&_LANG=enus)
+    
+3.  3
+    
+    Connectors are account-level. A connector you add on claude.ai also works in Claude Desktop, and the connection comes from Anthropic's servers.
+    
+    Documented[Source](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
+    
+4.  4
+    
+    Do not use a local config file (claude\_desktop\_config.json) for Docusign. Docusign's connector is a remote connector, added through Customize > Connectors.
+    
+    Documented[Source](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities)
+    
+
+ChatGPT6 steps
+
+1.  1
+    
+    Open the Docusign plugin page in ChatGPT, or go to chatgpt.com and select Plugins in the left menu. Search for Docusign.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tske7df4c60-ed5a-4165-a00c-0d0135c2011b.html&_LANG=enus)
+    
+2.  2
+    
+    Select + Install plugin, enter your Docusign production credentials and select Allow Access.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tske7df4c60-ed5a-4165-a00c-0d0135c2011b.html&_LANG=enus)
+    
+3.  3
+    
+    Test in a new chat: List my account information for me.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tske7df4c60-ed5a-4165-a00c-0d0135c2011b.html&_LANG=enus)
+    
+4.  4
+    
+    Demo connector: Avatar > Settings > Plugins > Browse plugins > +. Name it, set Connection to https://mcp-d.docusign.com/mcp, set Authentication to OAuth, and copy the callback URL from Advanced OAuth Settings into your Docusign app.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/openai-chatgpt)
+    
+5.  5
+    
+    Enter the Integration Key as the OAuth Client ID and the secret as the OAuth Client Secret. Select I understand and want to continue, then Create, and sign in to Docusign.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/openai-chatgpt)
+    
+6.  6
+    
+    Docusign's page says Developer mode must be on. OpenAI's current article says it is not needed for plugins. Check in your workspace.
+    
+    verify[Source](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta)
+    
+
+ChatGPT Desktop3 steps
+
+1.  1
+    
+    Open the ChatGPT desktop app for macOS or Windows. Sign in to the same account you use on web.
+    
+    Documented[Source](https://help.openai.com/en/articles/20001276)
+    
+2.  2
+    
+    Install the official Docusign plugin, or open it from the web. The install steps on desktop are not documented separately.
+    
+    verify[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tske7df4c60-ed5a-4165-a00c-0d0135c2011b.html&_LANG=enus)
+    
+3.  3
+    
+    Custom MCP connectors cannot be created in the desktop app. Create them on chatgpt.com, then use them from the account.
+    
+    Documented[Source](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta)
+    
+
+Microsoft Copilot Studio6 steps
+
+1.  1
+    
+    Open Copilot Studio. Go to Agents > + Create blank agent, enter a name and select Create.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tsk6894353c-47ad-4dc9-8867-8a26ea379a65.html&_LANG=enus)
+    
+2.  2
+    
+    Turn on generative orchestration: Settings > Generative AI > Orchestration > Yes. New agents use it by default.
+    
+    Documented[Source](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions)
+    
+3.  3
+    
+    Go to Tools > Add a tool, select the Model Context Protocol filter and search for Docusign. Choose Docusign Demo or Docusign Production.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tsk6894353c-47ad-4dc9-8867-8a26ea379a65.html&_LANG=enus)
+    
+4.  4
+    
+    Select Add and configure, sign in to Docusign and select Allow Access.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tsk6894353c-47ad-4dc9-8867-8a26ea379a65.html&_LANG=enus)
+    
+5.  5
+    
+    Demo connector: Docusign's developer page also shows Settings > AI & behaviour > Orchestration > Allow other agents to connect. The support article does not mention this, so confirm the label in your tenant.
+    
+    verify[Source](https://developers.docusign.com/platform/mcp-server/microsoft-copilot)
+    
+6.  6
+    
+    Save, test in the Test pane with: Can you list the Docusign tools available to me?, then Publish.
+    
+    Documented[Source](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions)
+    
+
+Microsoft 365 Copilot Chat5 steps
+
+1.  1
+    
+    Open Microsoft 365 Copilot at copilot.cloud.microsoft. In the chat window, select + > Change data sources.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-6966.html&_LANG=enus)
+    
+2.  2
+    
+    Scroll to Docusign MCP (production) or Docusign MCP Demo, and select Connect.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-6966.html&_LANG=enus)
+    
+3.  3
+    
+    In the pop-up, select Continue to Docusign MCP, enter your Docusign credentials and select Allow Access.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-6966.html&_LANG=enus)
+    
+4.  4
+    
+    Connect only one Docusign connector at a time. If Copilot calls the wrong one, name it in the prompt, for example: Call the Docusign MCP demo server.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-6966.html&_LANG=enus)
+    
+5.  5
+    
+    Microsoft now describes Plugins in Copilot. The Change data sources path is Docusign's wording, so confirm it in your tenant.
+    
+    verify[Source](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins)
+    
+
+Microsoft Copilot Cowork4 steps
+
+1.  1
+    
+    Open Microsoft Copilot Cowork at copilot.cloud.microsoft. In the left pane, select Plugins.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-7294.html&_LANG=enus)
+    
+2.  2
+    
+    Search for Docusign MCP or Docusign MCP Demo, select the plugin, and select Install in the top right.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-7294.html&_LANG=enus)
+    
+3.  3
+    
+    Under Connections, select Connect. Enter your Docusign credentials if asked, and allow access.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-7294.html&_LANG=enus)
+    
+4.  4
+    
+    Each user signs in to Docusign for themselves. Admins cannot sign in on a user's behalf.
+    
+    Documented[Source](https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins)
+    
+
+Gemini Enterprise5 steps
+
+1.  1
+    
+    Sign in at gemini.google.com. On the Gemini home page, select Connectors.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskf30f06be-3dc2-4fe1-ba02-555c2a21a211.html&_LANG=enus)
+    
+2.  2
+    
+    Find the Docusign connector and select Authorize. In the pop-up, sign in to your Docusign production account and select Allow Access.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskf30f06be-3dc2-4fe1-ba02-555c2a21a211.html&_LANG=enus)
+    
+3.  3
+    
+    Test with: List my account information for me.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=tskf30f06be-3dc2-4fe1-ba02-555c2a21a211.html&_LANG=enus)
+    
+4.  4
+    
+    Production only. The connector is not available as a demo connector.
+    
+    reported[Source](https://developers.docusign.com/platform/mcp-server/connectors)
+    
+5.  5
+    
+    Admin step: a Gemini Enterprise admin creates a Docusign data store in the Google Cloud console (Discovery Engine Editor role). Google manages the OAuth app.
+    
+    Documented[Source](https://docs.cloud.google.com/gemini/enterprise/docs/connectors/docusign/set-up-data-store)
+    
+
+GitHub Copilot5 steps
+
+1.  1
+    
+    Create an Integration Key in your developer account. Add redirect URIs http://127.0.0.1:33418 and https://vscode.dev/redirect.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
+    
+2.  2
+    
+    In VS Code, open the Command Palette and run MCP: Add Server.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
+    
+3.  3
+    
+    Choose HTTP, enter https://mcp-d.docusign.com/mcp and press Enter. Enter a server ID such as Docusign-MCP.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
+    
+4.  4
+    
+    Choose Global or Workspace, select Start, then Copy URIs & Proceed. Enter the Integration Key and client secret, select Allow, and sign in to Docusign.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
+    
+5.  5
+    
+    Verify in Copilot Chat: select Configure Tools and confirm the Docusign tools appear.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/github-copilot)
+    
+
+Mistral Vibe4 steps
+
+1.  1
+    
+    Create an Integration Key in your developer account. Add the redirect URI https://callback.mistral.ai/v1/integrations\_auth/oauth2\_callback.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/mistral-vibe)
+    
+2.  2
+    
+    Go to chat.mistral.ai, select Context > Connectors > New connector > + Add custom connector.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/mistral-vibe)
+    
+3.  3
+    
+    Enter a title, the server URL (demo: https://mcp-d.docusign.com/mcp, not stated in the guide), and OAuth2.1 with the Integration Key and secret.
+    
+    verify[Source](https://developers.docusign.com/platform/mcp-server/mistral-vibe)
+    
+4.  4
+    
+    Select Add connector, sign in to Docusign and select Allow Access. Set each tool to Ask or Allow.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/mistral-vibe)
+    
+
+Perplexity4 steps
+
+1.  1
+    
+    Official: in Perplexity, select Plugins in the left pane, then Connectors. Search for Docusign and select + Add Connector.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-3611.html&_LANG=enus)
+    
+2.  2
+    
+    Sign in to Docusign and select Allow Access for Perplexity. Select Computer and try a prompt.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-3611.html&_LANG=enus)
+    
+3.  3
+    
+    Custom (demo): Avatar > All Settings > Computer > Connectors > Custom connector > + Add MCP connector. Enter https://mcp-d.docusign.com/mcp, open Advanced, set Authentication to OAuth, enter the Integration Key and secret, Transport to Streamable HTTP, and Network access to Public.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/perplexity)
+    
+4.  4
+    
+    Add the redirect URIs https://www.perplexity.ai/rest/connections/oauth\_callback and https://enterprise.perplexity.ai/rest/connections/oauth\_callback to your Docusign app.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/perplexity)
+    
+
+Slackbot4 steps
+
+1.  1
+    
+    Official: in Slack, select More > Tools > Apps. Search for Docusign, select Open App, then Log In and Allow Access for DocuSignBot.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-4130.html&_LANG=enus)
+    
+2.  2
+    
+    In Slack, select Apps > Slackbot, select the Apps icon and choose Manage Apps. For the Docusign app, select Connect.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-4130.html&_LANG=enus)
+    
+3.  3
+    
+    Select Continue to Docusign, sign in if asked, and select Allow Access. Choose Allow Once or Always Allow when asked to run a tool.
+    
+    Documented[Source](https://support.docusign.com/s/document-item?language=en_US&bundleId=ug3906200f-95c6-4a6b-90b1-f928c85961c6&topicId=task-4130.html&_LANG=enus)
+    
+4.  4
+    
+    Custom (demo) uses a Slack API app with the mcp:connect scope. Only if you need your own app.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/slackbot)
+    
+
+Other3 steps
+
+1.  1
+    
+    Resource URL: https://mcp-d.docusign.com/mcp (demo). Authorisation server: https://mcp-d.docusign.com.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/custom-connectors)
+    
+2.  2
+    
+    Authentication URL https://account-d.docusign.com/oauth/auth. Token URL https://account-d.docusign.com/oauth/token. Client ID is your Integration Key.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/custom-connectors)
+    
+3.  3
+    
+    Production: OAuth with the scopes you need, an Integration Key approved for production, and a review of how your tool stores and processes Docusign data.
+    
+    Documented[Source](https://developers.docusign.com/platform/mcp-server/connectors)
+    
+
+## Connectors on the Docusign MCP page
+
+Official connectors are for production accounts. Custom connectors use your own Integration Key, and the demo environment unless your key is approved for production.
+
+| Platform | Official connector | Custom connector | Status |
+| --- | --- | --- | --- |
+| **Claude** | Yes | Yes | Released. GA 30 Sep 2026. |
+| **ChatGPT** | Yes (plugin) | Yes, on web for Business and Enterprise or Edu | Released. GA 30 Sep 2026. |
+| **Microsoft Copilot Studio** | Yes (demo and production) | Yes | Released. GA 30 Sep 2026. |
+| **Microsoft 365 Copilot Chat and Copilot Cowork** | Yes (one plugin) | No | Released 19 Nov 2026. |
+| **Gemini Enterprise** | Yes (production only) | No | Released. GA 30 Sep 2026. |
+| **GitHub Copilot** | No | Yes (developer guide, demo) | Developer guide only. |
+| **Perplexity** | Yes | Yes | Released. GA 30 Sep 2026. |
+| **Slackbot** | Yes | Yes | Released. GA 30 Sep 2026. |
+| **Mistral Vibe** | Yes, per Docusign | Yes | Released 14 Dec 2026. Production not confirmed. |
+| **Grok and Cursor** | No | Yes (developer guide) | Launch status not confirmed. |
+| **Now Assist (ServiceNow)** | \- | \- | Not released. Not listed. |
+| **Agentforce, Microsoft Teams, Joule, Meta Muse** | \- | \- | Planned only. |
+
+**Labels:** _reported_ means stated by Docusign or a third party but not yet confirmed. _Verify_ means we could not find it, so confirm before relying on it.
 
 ## Endpoints
 
@@ -239,23 +440,6 @@ Documented[Source](https://developers.docusign.com/platform/mcp-server/custom-co
 Custom connectors for production need OAuth with the right scopes, an Integration Key approved for production, and a review of how your tool handles Docusign data.
 
 Documented[Source](https://developers.docusign.com/platform/mcp-server/connectors)
-
-## Where Docusign connects today
-
-| Platform | Official connector | Custom connector | Plan |
-| --- | --- | --- | --- |
-| **Claude** | Yes | Yes | Connector plan not stated verify [Source](https://developers.docusign.com/platform/mcp-server/anthropic-claude) |
-| **ChatGPT** | Yes | Yes (Developer mode) | Connector plan not stated verify [Source](https://developers.docusign.com/platform/mcp-server/openai-chatgpt) |
-| **Microsoft Copilot Studio** | Yes | Yes | A Copilot Studio plan, tier not stated Documented [Source](https://developers.docusign.com/platform/mcp-server/microsoft-copilot) |
-| **Gemini Enterprise** | Yes | No | Edition not stated verify [Source](https://developers.docusign.com/platform/mcp-server/connectors) |
-| **GitHub Copilot** | No | Yes | Copilot plan not stated verify [Source](https://developers.docusign.com/platform/mcp-server/github-copilot) |
-| **Perplexity** | Yes | Yes | Pro or Max for the custom connector Documented [Source](https://developers.docusign.com/platform/mcp-server/perplexity) |
-| **Slackbot** | Yes | Yes (demo via a Slack app) | Plan tiers not stated verify [Source](https://developers.docusign.com/platform/mcp-server/slackbot) |
-| **Any MCP client** | No | Yes, with your own Integration Key | Depends on the client verify [Source](https://developers.docusign.com/platform/mcp-server/custom-connectors) |
-
-**Labels:** _reported_ means stated by Docusign or a third party but not yet confirmed. _Verify_ means we could not find it, so confirm before relying on it.
-
-**Plan matters.** Docusign Workflow Builder and Docusign Agreement Manager tools need an active IAM subscription (_verify_). CLM-backed queries need an eligible CLM and IAM setup (_verify_). Not yet available for Docusign Government (FedRAMP) (_verify_). The MCP server is released in English, and its apps interface is English only ([Docusign limitations](https://developers.docusign.com/platform/mcp-server/limitations-workarounds)).
 
 ## Test the connector
 

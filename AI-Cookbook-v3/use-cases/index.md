@@ -1,77 +1,71 @@
 # Use cases
 
-Each use case names the prompt or skill that runs it. Cases marked **Writes (with approval)** can create a draft or start a workflow, and wait for your yes first.
+Each use case shows the steps, the prompts and skills that run it, and what the tools cannot do. Open one to see the full flow. **Writes** means the use case can change something, and every change waits for your yes.
 
-Account executiveReads only
+[
 
-### Renewal in five minutes
+Account executiveRead only
 
-Terms, dates and renewal type sit in different contracts. Before a call, that is a lot of digging.
+### Renewal prep in one brief
 
-**Runs:** Renewal prep prompt, renewal-brief skill  
-**Outcome:** One brief with the gaps flagged
+Get a customer's terms, dates and renewal type in one answer before the call.
 
-Sales leader and RevOpsReads only
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/renewal-prep/)[
+
+Sales leader and RevOpsWrites (with approval)
 
 ### Chase only what is stuck
 
-A weekly sweep finds envelopes waiting 3+ days, grouped by signer.
+Find envelopes waiting on a signer for three days or more, and draft the nudge for each.
 
-**Runs:** signature-chaser skill (weekly automation)  
-**Outcome:** A short list with drafted nudges you approve
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/chase-stuck-signatures/)[
 
 Procurement managerWrites (with approval)
 
 ### Check for an NDA before sending a new one
 
-Duplicate NDAs waste legal time and slow vendor onboarding.
+Find out whether an NDA already exists for a vendor, and draft one only if it does not.
 
-**Runs:** vendor-nda-gate skill  
-**Outcome:** A yes or no with the existing dates
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/nda-before-new-one/)[
 
-Procurement managerReads only
+Procurement managerRead only
 
 ### Catch auto-renewals before the notice window closes
 
-Missed notice windows lock in renewals for another term.
+List agreements that auto-renew soon, with the notice date worked out for each.
 
-**Runs:** renewal-radar skill (weekly automation)  
-**Outcome:** A table sorted by renewal date with open notice windows
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/auto-renewals/)[
 
 HR operationsWrites (with approval)
 
 ### Get new-hire paperwork moving
 
-Packets stall, and nobody knows who is holding them.
+See who is holding onboarding packets, chase policy acknowledgements, and start the onboarding workflow.
 
-**Runs:** onboarding-orchestrator and policy-ack-tracker skills  
-**Outcome:** Who needs to sign, and for how long
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/new-hire-paperwork/)[
 
-Legal operationsReads only
+Legal operationsRead only
 
-### Check a discount against other contracts
+### See custom terms before agreeing to a discount
 
-Before saying yes to a discount, you need to know whether another contract restricts it.
+List the custom provisions recorded on other customer agreements, with links to review.
 
-**Runs:** Clause check prompt, provision-sweep skill  
-**Outcome:** The clauses that conflict, cited by agreement
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/custom-terms-before-discount/)[
 
-CX and FINS operationsReads only
+CX and FINS operationsRead only
 
-### Fix account openings before they bounce
+### Spot stuck account updates early
 
-Missing fields and stuck signers cause rework and delays for customers.
+Group account-update envelopes by step and days outstanding, and flag anything over five days.
 
-**Runs:** account-update-tracker skill  
-**Outcome:** Stuck steps grouped by who holds them
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/stuck-account-updates/)[
 
-Finance and revenue opsReads only
+Finance and revenue opsRead only
 
 ### Quarter-end: nothing signed is missing
 
-Revenue documents still open at quarter end delay recognition.
+Match open order forms and SOWs against executed agreements before the quarter closes.
 
-**Runs:** quarter-close-audit skill  
-**Outcome:** Open order forms and SOWs, matched to executed agreements
+See the full flow →](/PSA/AI-Cookbook-v3/use-cases/quarter-end-check/)
 
 Source: /PSA/AI-Cookbook-v3/use-cases/
