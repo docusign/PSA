@@ -293,7 +293,7 @@ details.collapsible > table{margin:0;}
     <div class="side-foot">
       Self-paced handbook. Tick each step checkbox to fill the progress rings.<br><br>
       <strong style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);">Resources</strong><br>
-      <a href="https://www.npmjs.com/package/@docusign/cli" target="_blank" rel="noopener">@docusign/cli (npm) ↗</a>
+      <a href="https://www.npmjs.com/package/@docusign/agreement-cli" target="_blank" rel="noopener">@docusign/agreement-cli (npm) ↗</a>
       <a href="https://github.com/docusign/PSA/tree/main/CLI_Workshop" target="_blank" rel="noopener">GitHub: CLI Workshop Repo ↗</a>
       <a href="https://github.com/docusign/PSA/tree/main/CLI_Workshop/Workshop-Kit" target="_blank" rel="noopener">GitHub: Workshop Kit Assets ↗</a>
       <a href="https://developers.docusign.com/docs/iam/" target="_blank" rel="noopener">Docusign IAM Developer Center ↗</a>
@@ -461,9 +461,9 @@ PS C:\Users\Docusign.PSA\Documents\cli-toolkit-test\test08072026> npm --version
           </div>
         </div>
         <p>Install the npm package globally:</p>
-        <pre><code>$ npm i -g @docusign/cli</code></pre>
+        <pre><code>$ npm i -g @docusign/agreement-cli --registry https://registry.npmjs.org/</code></pre>
         <p>OR, if you are not an admin / on macOS/Linux requiring elevated privileges:</p>
-        <pre><code>$ sudo npm i -g @docusign/cli</code></pre>
+        <pre><code>$ sudo npm i -g @docusign/agreement-cli --registry https://registry.npmjs.org/</code></pre>
         <div class="callout callout-blue">
           <div class="callout-icon">📝</div>
           <div>
@@ -1279,7 +1279,7 @@ Do you want to ingest 3 test agreements into Agreement Manager? (y/n): y
 
         <h4>2. Generate Testing CSV</h4>
         <p>To programmatically compare your expected values with the actual extracted values, first generate the testing template file, <code>testing.csv</code>, by running:</p>
-        <pre><code>$ docusign agm test --generate-test-template</code></pre>
+        <pre><code>$ docusign agm test generate-test-template</code></pre>
 
         <details class="collapsible">
           <summary>Click here to view details on the different options</summary>
@@ -1298,7 +1298,7 @@ Do you want to ingest 3 test agreements into Agreement Manager? (y/n): y
           <li><strong>Column A</strong> contains the actual names of the test agreements. This value is pre-filled by the CLI.</li>
           <li><strong>Column B</strong> contains the Agreement ID. This value is also pre-filled by the CLI.</li>
           <li><strong>Row 1</strong> contains the names of the relevant standard and custom fields. Standard and custom fields are identified by the suffix [Standard] and [Custom].</li>
-          <li>By default, the values for all test agreements will be blank. You can get them prefilled in the sheet by running <code>docusign agm test --generate-test-template --prefill-extractions</code>.</li>
+          <li>By default, the values for all test agreements will be blank. You can get them prefilled in the sheet by running <code>docusign agm test generate-test-template --prefill-extractions</code>.</li>
         </ul>
 
         <div class="callout callout-amber">
@@ -1323,7 +1323,7 @@ Do you want to ingest 3 test agreements into Agreement Manager? (y/n): y
 
         <h4>4. Run the test</h4>
         <p>Once the ground truth values have been entered into the testing.csv, you can start the testing by running the following command:</p>
-        <pre><code>$ docusign agm test --run</code></pre>
+        <pre><code>$ docusign agm test run</code></pre>
         <table>
           <tr><th>Option</th><th>Description</th><th>Default Value</th></tr>
           <tr><td>--partial-match</td><td>If true, comparison of string values is done by token (word). If false, comparison of string values is done by exact match</td><td>false</td></tr>
@@ -1426,13 +1426,13 @@ Do you want to ingest 3 test agreements into Agreement Manager? (y/n): y
           <tr><td>6</td><td>Upload the updated Agreement Manager IAM package to the demo account.</td><td><code>docusign agm upload</code></td></tr>
           <tr><td>7</td><td>Add <strong>training agreements</strong> for custom agreement types where customExtractionEnabled is set to true.</td><td><code>{workspace}/{project}/agreement-manager/files/train/</code></td></tr>
           <tr><td>8</td><td>Add a <strong>diverse set of agreements</strong> (up to 400) to test extraction accuracy.</td><td><code>{workspace}/{project}/agreement-manager/files/test/</code></td></tr>
-          <tr><td>9</td><td>Generate the testing template CSV.</td><td><code>docusign agm test --generate-test-template</code></td></tr>
+          <tr><td>9</td><td>Generate the testing template CSV.</td><td><code>docusign agm test generate-test-template</code></td></tr>
           <tr><td>10</td><td>Enter the <strong>ground truth values</strong> for the relevant fields.</td><td><code>{workspace}/{project}/agreement-manager/tests/testing.csv</code></td></tr>
-          <tr><td>11</td><td>Run the test to compare <strong>AI extracted values with ground truth values</strong>.</td><td><code>docusign agm test --run</code></td></tr>
+          <tr><td>11</td><td>Run the test to compare <strong>AI extracted values with ground truth values</strong>.</td><td><code>docusign agm test run</code></td></tr>
           <tr><td>12</td><td>Review the results and identify fields or agreement types where accuracy is below the desired threshold.</td><td><code>{workspace}/{project}/agreement-manager/tests/</code></td></tr>
           <tr><td>13</td><td>Refine field descriptions, examples, or agreement type definitions in the agreement-manager-manifest.json to improve extraction accuracy.</td><td></td></tr>
           <tr><td>14</td><td>Upload the updated configuration again.</td><td><code>docusign agm upload</code></td></tr>
-          <tr><td>15</td><td>Run the test again to validate improvements.</td><td><code>docusign agm test --run</code></td></tr>
+          <tr><td>15</td><td>Run the test again to validate improvements.</td><td><code>docusign agm test run</code></td></tr>
           <tr><td>16</td><td>Once the desired accuracy threshold is achieved, reconnect the Toolkit to the <strong>production account</strong>.</td><td><code>docusign auth login -e production</code></td></tr>
           <tr><td>17</td><td>Upload the finalized Agreement Manager IAM package to production.</td><td><code>docusign agm upload</code></td></tr>
         </table>
@@ -1600,7 +1600,7 @@ Do you want to ingest 3 test agreements into Agreement Manager? (y/n): y
         </div>
         <table>
           <tr><th style="width:40%;">Limit</th><th>Value / rule</th></tr>
-          <tr><td>Maximum custom fields</td><td><strong>300</strong></td></tr>
+          <tr><td>Maximum custom fields</td><td><strong>100</strong></td></tr>
           <tr><td>Maximum custom AI extractions</td><td><strong>50</strong> -Up to <strong>50 custom fields</strong> can have AI extraction enabled, or a combination of <strong>custom fields</strong> and <strong>custom agreement types</strong> can be used (for example, <strong>35 custom fields</strong> and <strong>15 custom types</strong>).<br><br><strong>Important:</strong> No more than <strong>15 custom agreement types</strong> can have AI extraction enabled.</td></tr>
           <tr><td>Maximum custom agreement types</td><td><strong>200</strong></td></tr>
           <tr><td>Naming</td><td>Custom field names and labels must not duplicate standard field names and labels. Custom agreement type names and labels must not duplicate standard agreement type names and labels.</td></tr>
